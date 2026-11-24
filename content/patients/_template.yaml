@@ -1,0 +1,10 @@
+# Patient persona template. Copy into a new file, e.g. widow_ague.yaml.
+# Keep modern words out of every field.
+
+name: ""            # as the patient would give it, titles included
+age:                # a number
+station: ""         # occupation and standing, e.g. "tavern keeper's widow"
+doctor: dartmouth   # dartmouth, boston, or both
+complaint: ""       # what troubles them, in their own words; the doctor is not told this
+opening_line: ""    # the first thing they say to the doctor
+source: ""          # what inspired them: record, letter, notebook case, or "invented"

@@ -1,0 +1,24 @@
+# Passage template. Copy this into a new file, e.g. ms1259_007r.yaml.
+# Lines starting with # are notes and can be left in or deleted.
+
+disease: ""          # one of the disease topics on the list, e.g. inflammation
+manuscript: ""       # Rauner call number, e.g. MS 1259
+folio: ""            # e.g. 7r
+lecturer: ""         # whose lectures, if known; "unknown" if not
+student: ""          # who took the notes, if known
+date: ""             # year or session, if known
+
+# Copy the text exactly as written: spelling, abbreviations, line breaks.
+# Mark anything you cannot read as [illegible] rather than guessing.
+transcription: |
+
+
+checked_against_image: no   # change to yes once you have read it against the page
+checked_by: ""
+
+# Errors you found in the AI transcription, one per line, with their kind:
+# invented text, dropped marginal note, modernized spelling, misread abbreviation, other
+transcription_errors:
+  -
+
+notes: ""

@@ -1,0 +1,10 @@
+# An example persona so the starter kit can be tested. The Correspondents can
+# replace or delete it.
+
+name: "Mr. Asa Hutchins"
+age: 46
+station: "farmer of Lebanon, New Hampshire"
+doctor: both
+complaint: "Every other afternoon a cold fit with shaking, then a hot fit and a great sweat; weak and without appetite between."
+opening_line: "Good day, Doctor. I have rode over from Lebanon, for I have been shaking with a cold fit every other afternoon this fortnight, and then burning up after."
+source: "Invented for the starter kit."

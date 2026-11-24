@@ -1,0 +1,75 @@
+# Dr. Quackbot
+
+A historical roleplay chatbot built by the **Text Analysis in a World of AI (TAWAI)** working group, Research Facilitation, Dartmouth Libraries.
+
+Users play patients and consult two period doctors, who diagnose and "treat" them using obsolete medical knowledge:
+
+- **The Dartmouth physician, about 1820.** His knowledge comes from early-1800s medical lecture notebooks held at Rauner Special Collections.
+- **Master John Smith, a physic and astrology practitioner in early Boston.** He gives second opinions in the manner of Simon Forman and Richard Napier.
+
+It is for education and entertainment only, never real medical advice. **For now the doctors stay inside the working group: please don't share links or demos outside it.**
+
+## 1. What is in this repository
+
+| Folder or file | What it holds | Who edits it |
+|---|---|---|
+| `content/doctors/` | Each doctor's instructions (`persona.md`) and setting (`scene.md`) | Correspondents, organizers |
+| `content/knowledge/` | Notebook passages and the context packs built from them | Archivists |
+| `content/patients/` | Patient personae, plus historical sketches to draw on | Correspondents |
+| `content/anachronisms.md` | Modern words and how each doctor should react | Correspondents |
+| `evals/cases.csv` | Test cases for the evaluation after the hackathon | Board of Censors |
+| `src/quackbot/` | The small program that puts it all together | Apothecaries |
+| `runs/` | Transcripts and prompts saved on your own computer (not uploaded) | Nobody, it fills itself |
+| `FORMATS.md` | One complete example of every kind of file | Apothecaries keep it current |
+| `CONTRIBUTING.md` | How to add or edit files in the browser, no programming needed | |
+
+The held-out half of the notebook corpus is **not** in this repository. It lives on the shared drive, so it can never end up in a doctor's prompt or a Claude Project.
+
+**Most people never need anything below this line.** You can contribute entirely in your web browser; see `CONTRIBUTING.md`.
+
+## 2. One-time setup (for running the doctor on your own computer)
+
+1. Install **uv**, which installs Python and everything else this project needs. Follow Research Facilitation's guide at [dartgo.org/python-setup-uv](https://dartgo.org/python-setup-uv).
+2. Download this repository (in VS Code: *Clone Git Repository*), and open a terminal in its folder.
+3. Install the project's packages (PowerShell or Git Bash):
+   ```
+   uv sync
+   ```
+4. Copy `.env.example` to a new file called `.env`, and fill in your Dartmouth Chat API key and the model name. `.env` is never uploaded.
+
+## 3. How to run it
+
+All commands work in PowerShell or Git Bash, from the repository folder.
+
+**Save a doctor's assembled instructions, to paste into a Claude Project.** This needs no API key, and works even when chat.dartmouth.edu is down:
+```
+uv run quackbot prompt dartmouth
+```
+
+**Hold a consultation in the terminal** (needs `.env` set up and chat.dartmouth.edu working):
+```
+uv run quackbot chat dartmouth
+```
+
+Options for both commands:
+
+| Option | What it does |
+|---|---|
+| `boston` instead of `dartmouth` | Consult Master John Smith instead |
+| `--no-knowledge` | Leave out the group's context packs, to compare the doctor with and without them |
+| `--patient example_farmer` | Start from a patient file in `content/patients/`. The doctor is told the patient's name, age and station; the opening line is sent for you. |
+
+Type `quit` to end a consultation. Consultations stop after 20 patient messages.
+
+## 4. What each command reads and writes
+
+| Command | Reads | Writes |
+|---|---|---|
+| `quackbot prompt` | `content/doctors/<doctor>/`, `content/knowledge/<doctor>/packs/`, and the patient file if given | `runs/<date>_prompt_<doctor>_....md`: the assembled instructions |
+| `quackbot chat` | The same, plus `.env` | `runs/<date>_chat_<doctor>_....md`: the run details, the conversation, and the exact prompt used, saved after every message |
+
+Both print the approximate size of the assembled prompt in tokens. Instructions are assembled in this order: persona, scene, context packs (each labelled with its file), patient.
+
+## 5. If chat.dartmouth.edu is down
+
+The campus service has had outages. Everything except `quackbot chat` still works. Run `quackbot prompt`, paste the file's contents into a Claude Project's instructions, and hold the consultation there. To compare with and without the group's knowledge, make one Project from each version.
