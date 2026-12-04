@@ -81,9 +81,14 @@ Notebook transcriptions come as one `.txt` file per page, named `<document>-<fol
 uv run python scripts/merge_transcripts.py path/to/folder1 path/to/folder2 --out outputs/merged
 ```
 
-Pages are put in reading order: by document, then folio number, then recto before verso. Each page starts with a marker line such as `===== medical-notes-ms1444-01-02-002r =====`. The script stops with an error if a `.txt` file in a folder doesn't follow the naming pattern.
+By default each merged file is named after the notebook's folder. Generic folder names (`searchable_transcript_pages`, `plaintext`) are skipped, so `.../batcheller/plaintext/searchable_transcript_pages` becomes `batcheller.txt`. The list of generic names is at the top of the script. To choose the names yourself, add `--name` with one name per folder, in the same order as the folders (`.txt` is added if you leave it off):
+```
+uv run python scripts/merge_transcripts.py path/to/folder1 path/to/folder2 --name ms1444_vol1 ms1444_vol2
+```
+
+Pages are put in reading order: by document, then folio number, then recto before verso. Some notebooks name pages differently, and these are handled too: pages with no r/v (`002`), files covering two pages (`034v-035r`), inserted slips (`055v-01`, placed right after `055v`), and additional leaves (`add-001r`, placed after the main pages). The full list is in the comments at the top of the script. Each page starts with a marker line such as `===== medical-notes-ms1444-01-02-002r =====`. The script stops with an error if a `.txt` file in a folder doesn't follow the naming pattern, or if two folders would be saved under the same name.
 
 | Reads | Writes |
 |---|---|
-| Every `.txt` file in each folder given | `outputs/merged/<folder name>.txt`: that folder's pages, in order |
-| | `outputs/merged/summary.md`: number of documents, folios and pages in each folder |
+| Every `.txt` file in each folder given | `outputs/merged/<name>.txt`: that folder's pages, in order |
+| | `outputs/merged/summary.md`: number of documents, folios and pages for each name. Folios shows n/a when page names don't give r or v. |

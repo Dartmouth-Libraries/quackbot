@@ -11,4 +11,10 @@ To start a new file, open the `_template` file in the folder, copy its contents,
 
 Full examples of both are in `FORMATS.md` at the top of the repository.
 
+## Finding passages for a disease
+
+`disease_index.md` lists which notebooks and pages discuss each disease. It is a rough guide
+made by an AI model, so check each page before using it. To add a notebook to the index, follow
+the steps in `index_prompt.md`. Neither file is loaded into the doctor's prompt.
+
 Held-out passages never go in this folder or anywhere else in the repository.
