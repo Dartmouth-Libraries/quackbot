@@ -1,6 +1,6 @@
 ## Before Quackathon
 
-## Hackathon Plan
+### Hackathon Plan
 
   + [ ] 
   + [ ] Rauner - document viewing?

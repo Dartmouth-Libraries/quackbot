@@ -7,7 +7,10 @@ You don't need to install anything or use a terminal. Everything below happens o
 ## Before you start
 
 - Make sure you can sign in to GitHub and that you've been added to this repository.
+  - Go to https://github.com/Dartmouth-Libraries/quackbot
 - Look at `FORMATS.md` for an example of the kind of file you're making.
+
+![](screenshots/formats-md.png)
 
 ## Add a new file
 

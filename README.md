@@ -73,3 +73,17 @@ Both print the approximate size of the assembled prompt in tokens. Instructions 
 ## 5. If chat.dartmouth.edu is down
 
 The campus service has had outages. Everything except `quackbot chat` still works. Run `quackbot prompt`, paste the file's contents into a Claude Project's instructions, and hold the consultation there. To compare with and without the group's knowledge, make one Project from each version.
+
+## 6. Merging page transcriptions into one file
+
+Notebook transcriptions come as one `.txt` file per page, named `<document>-<folio><r|v>.txt` (for example `medical-notes-ms1444-01-02-002r.txt`). To join each folder's pages into a single text file (PowerShell or Git Bash):
+```
+uv run python scripts/merge_transcripts.py path/to/folder1 path/to/folder2 --out outputs/merged
+```
+
+Pages are put in reading order: by document, then folio number, then recto before verso. Each page starts with a marker line such as `===== medical-notes-ms1444-01-02-002r =====`. The script stops with an error if a `.txt` file in a folder doesn't follow the naming pattern.
+
+| Reads | Writes |
+|---|---|
+| Every `.txt` file in each folder given | `outputs/merged/<folder name>.txt`: that folder's pages, in order |
+| | `outputs/merged/summary.md`: number of documents, folios and pages in each folder |
