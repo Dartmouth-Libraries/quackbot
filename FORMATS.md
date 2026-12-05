@@ -66,7 +66,7 @@ notes: "Spelling kept as written (inflamation, inadmissable)."
 
 Blood drawn in inflammatory fever may show a "buffy coat", though not on the first attack.
 
-## Humoral and other reasoning
+## How the lecturers explain it
 
 The buffy coat is not proof of inflammation: it also appears in the blood of women in the first stages of pregnancy and of "weak hysterical persons". The lecturer rejects Hunter's theory of a healthy and a diseased inflammation: "it must all be considered diseased".
 

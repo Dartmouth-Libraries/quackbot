@@ -1,6 +1,6 @@
 # Disease index of the notebooks
 
-A rough finding aid made by an AI model from the notebooks in `outputs/merged/`, using the
+A rough finding aid made by an AI model (Claude Opus 5.5) from the notebooks in `outputs/merged/`, using the
 prompts in `index_prompt.md`. Use it to find passages for context packs, and always check the
 page itself before quoting it. Held-out notebooks are never indexed here.
 
