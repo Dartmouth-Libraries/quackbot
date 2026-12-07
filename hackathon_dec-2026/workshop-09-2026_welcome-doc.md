@@ -16,12 +16,12 @@ Baker-Berry Library, Dartmouth College
 
 ## Before the Workshop Begins
 
-
+1. [Open a Dartmouth Claude account](https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/170486/Claude-for-Education-Anthropic-Login) (if you haven't already) 
 
 ## What to bring
 
 1.  Laptop and charger (unless your battery can last all day). *Note: there are battery-powered chargers with USB-C cables available in The Link for charging.*
-2.  ??
+2.  Any questions you may have about AI & its potential intersection with the Humanities and cultural heritage. *We may not have answers but happy to discuss!* 
 3.  An open mind ready to learn
 
 ## Key Links / Resources
@@ -31,64 +31,42 @@ Baker-Berry Library, Dartmouth College
 - [The Workshop Github
   repository](https://github.com/Dartmouth-Libraries/quackbot)
   - **Welcome Document (START HERE)**:
-    [dartgo.org/f26_research-fundamentals](https://dartgo.org/f26_research-fundamentals)
-    (QR code below)
+    [https://github.com/Dartmouth-Libraries/quackbot/blob/main/hackathon_dec-2026/workshop-09-2026_welcome-doc.md](https://github.com/Dartmouth-Libraries/quackbot/blob/main/hackathon_dec-2026/workshop-09-2026_welcome-doc.md)
+- [ ] Claude Quackbot prototypes - *we will add all registrants to these prototypes which are stored as Claude Projects (but please set up your Dartmouth Claude account in advance, see [Before the Workshop Begins](#before-the-workshop-begins) above)
+- [X] Quackbot Corpus - [Quackbot Documents](https://www.dropbox.com/scl/fo/w13w5icf9749ew5ijzsu4/AHsXmKk3RVgoCs7elF6LWg8?rlkey=omwjpsaod9e6a8sxgkppng5t2&st=9i0iawkd&dl=0) are available for viewing and downloading via Dropbox; if you need to edit these documents please ask Jeremy for access.
+    
+* [ ] (QR code below)
 
 <img src="images/qr-welcome-code.png" data-fig-alt="workshop QR code"
 width="200" />
 
-- **DIRECT DOWNLOAD LINK** - *click here to download workshop
-  materials*:
-  [dartgo.org/f26_research-fundamentals_download](https://dartgo.org/f26_research-fundamentals_download)
-  (QR code below)
 
-<img src="images/qr-download-code.png" data-fig-alt="workshop QR code"
-width="200" />
-
-\*If the above link doesn’t work for you, you can 1) go directly to our
-[Github workshop
-repository](https://github.com/Dartmouth-Libraries/r_research-fundamentals_ws),
-select the green **Code** button and click on **Download ZIP**; or 2)
-download [a copy of the zipped workshop folder from Google
-Drive](https://drive.google.com/drive/folders/1mnuquh7BQi_y-d54NPjROEpxhdWR-Qby?usp=sharing).
-
-## Instructors
-
-### EMILY MYERS
-
-Research Data Librarian, Research Facilitation (Dartmouth Libraries)
-
-**Specialties**: quantitative social sciences, causal inference, data
-analysis in R, data visualization
-
-**Meet with me**: [dartgo.org/emily-cal](https://dartgo.org/emily-cal)
-
-**Contact me**: <emily.h.myers@dartmouth.edu>
-
-### KATIE OWERS BONNER
-
-Senior Research Data Science Specialist, Research Facilitation
-(Dartmouth Libraries)
-
-**Specialties**: quantitative analysis, biological and medical research,
-data visualization, programming in R
-
-**Meet with me**: [dartgo.org/katie](https://dartgo.org/katie)
-
-**Contact me**: <Katie.Owers.Bonner@dartmouth.edu>
+## Organizer
 
 ### JEREMY MIKECZ
 
 Research Data Science Specialist, Research Facilitation (Dartmouth
 Libraries)
 
-**Specialties**: bibliometrics, data visualization, digital humanities,
-GIS & digital mapping, programming in Python & R, text analysis /
-handwritten text recognition
+Data Scientist | Digital Humanist | Historian | Teacher
+
+Founder of the **Text Analysis in a World of AI (TAWAI)** working group
 
 **Meet with me**: [dartgo.org/jeremy](https://dartgo.org/jeremy)
 
 **Contact me**: <jeremy.m.mikecz@dartmouth.edu>
+
+## Planning Team
+
+### James Adams
+Research Computing Consultant III (Research Computing / ITC)
+
+### Ann Evans
+Records Analyst (Records Management, Rauner Special Collections)
+
+### Miya Xie
+Associated Professor of Chinese and COmparative East Asian Literature (Department of Asian Societies, Cultures, and Languages)
+
 
 ## Research Facilitation
 
@@ -135,50 +113,16 @@ map](https://www.dartmouth.edu/library/bakerberry/docs/Bathroom_Locations_in_Bak
 
 ## Food & Drink
 
-**A light breakfast (pastries / coffee) and boxed lunches from Lou’s
+**A light breakfast (pastries / coffee) and boxed lunches from Little Havana
 (sandwiches, chips) will be provided to all registered participants**.
-Additional snacks and hot & cold drinks may be purchased at Novack Café
-(7:30 am - 2:30 pm) just one floor down in Berry.
+
+If you prefer to purchase lunch separately, 1953 Commons will be open or you can head downtown for lunch (note: try to be quick as we have allotted 45 minutes for lunch break).-0
 
 ## Schedule
 
-This workshop pairs Concepts lessons with Coding lessons.
++ [ ] *insert schedule*
 
-In the **Concepts lessons** (“a” sessions), you will learn computational
-research principles - ideas that apply regardless of tools used: from
-file-naming conventions and project organization to reproducibility and
-programming best practices.
 
-In the **hands-on Coding lessons** (“b” sessions), you will apply and
-practice what you learned in the Concepts sessions: i.e., setting up a
-project in R Studio, and writing R code that explores, cleans, analyzes,
-and visualizes your data.
-
-### Day 1 (Wednesday Sept 2)
-
-- **9:00 - 9:15 Welcome / Introductions / Get to know the people around
-  you**
-- **Session 1a: Research Questions & Project Design (9:15 - 10:15am)**
-- *Break*
-- **Session 1b: Starting a Research Project in R (10:30 - 12:00)**
-- *Lunch*
-- **Session 2a: Exploring your Data (12:45 - 1:45pm)**
-- *Break*
-- **Session 2b: Exploratory Data Analysis in R (2:00 - 3:30pm)**
-
-### Day 2 (Thursday Sept 3)
-
-- **9:00 - 9:15 Welcome / Intros**
-- **Session 3a: Introduction to Data Cleaning for Analysis and
-  Reproducible Research (9:15 - 10:15am)**
-- *Break*
-- **Session 3b: Data Cleaning with R (10:30 - 12:00)**
-- *Lunch*
-- **Session 4a: Computational / Reproducible Research Best Practices
-  (12:45 - 1:45pm)**
-- *Break*
-- **Session 4b: Applying Reproducible Research Best Practices to your
-  Own Projects in R (2:00 - 3:30pm)**
 
 ## Feedback
 
