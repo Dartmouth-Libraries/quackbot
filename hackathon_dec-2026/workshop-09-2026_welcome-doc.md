@@ -6,6 +6,8 @@ Dartmouth Libraries
 The **Dartmouth Libraries** (Dartmouth Libraries and Research
 Computing) are pleased to welcome you to our **Quackboth Hackathon** (or *Quackathon*). 
 
+This document and other hackathon materials may be found at [dartgo.org/2026-quackathon](https://dartgo.org/2026-quackathon).
+
 # Quackathon: A Collaborative Learning Project to Build an AI Chatbot
 
 Wed, December 9, 2026
@@ -26,12 +28,20 @@ Baker-Berry Library, Dartmouth College
 
 ## Key Links / Resources
 
+- this **Welcome Document (START HERE)** & other workshop materials may be found at [dartgo.org/2026-quackathon](https://dartgo.org/2026-quackathon)
+  
+    - a copy of this document is also found in our [Quackbot Github Repository](https://github.com/Dartmouth-Libraries/quackbot/blob/main/hackathon_dec-2026/workshop-09-2026_welcome-doc.md)
+
+- Quackbot project page: [dartgo.org/quackbot](https://dartgo.org/quackbot)
+
 - [Registration Page](https://libcal.dartmouth.edu/event/17968594) with
-  workshop description. *Note: register for both days!*
+  workshop description. 
+
+    - review our other workshops at [dartgo.org/RRADworkshops](https://dartgo.org/RRADworkshops) (many new workshops coming Winter Term. Stay tuned!)
+
 - [The Workshop Github
   repository](https://github.com/Dartmouth-Libraries/quackbot)
-  - **Welcome Document (START HERE)**:
-    [https://github.com/Dartmouth-Libraries/quackbot/blob/main/hackathon_dec-2026/workshop-09-2026_welcome-doc.md](https://github.com/Dartmouth-Libraries/quackbot/blob/main/hackathon_dec-2026/workshop-09-2026_welcome-doc.md)
+
 - [ ] Claude Quackbot prototypes - *we will add all registrants to these prototypes which are stored as Claude Projects (but please set up your Dartmouth Claude account in advance, see [Before the Workshop Begins](#before-the-workshop-begins) above)
 - [X] Quackbot Corpus - [Quackbot Documents](https://www.dropbox.com/scl/fo/w13w5icf9749ew5ijzsu4/AHsXmKk3RVgoCs7elF6LWg8?rlkey=omwjpsaod9e6a8sxgkppng5t2&st=9i0iawkd&dl=0) are available for viewing and downloading via Dropbox; if you need to edit these documents please ask Jeremy for access.
     
