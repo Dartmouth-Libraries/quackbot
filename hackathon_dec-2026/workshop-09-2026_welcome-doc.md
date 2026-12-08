@@ -32,19 +32,31 @@ Baker-Berry Library, Dartmouth College
   
     - a copy of this document is also found in our [Quackbot Github Repository](https://github.com/Dartmouth-Libraries/quackbot/blob/main/hackathon_dec-2026/workshop-09-2026_welcome-doc.md)
 
-- Quackbot project page: [dartgo.org/quackbot](https://dartgo.org/quackbot)
+- **GENERAL INFORMATION ABOUT THE PROJECT & WORKSHOP**
+  
+  - Quackbot project page: [dartgo.org/quackbot](https://dartgo.org/quackbot)
 
-- [Registration Page](https://libcal.dartmouth.edu/event/17968594) with
+  - [Registration Page](https://libcal.dartmouth.edu/event/17968594) with
   workshop description. 
 
-    - review our other workshops at [dartgo.org/RRADworkshops](https://dartgo.org/RRADworkshops) (many new workshops coming Winter Term. Stay tuned!)
+- **INFORMATION NEEDED TODAY**
 
-- [The Workshop Github
-  repository](https://github.com/Dartmouth-Libraries/quackbot)
+  - [ ] [workshop schedule]
+  - [ ] [group briefs, or just link in schedule?]
 
-- [ ] Claude Quackbot prototypes - *we will add all registrants to these prototypes which are stored as Claude Projects (but please set up your Dartmouth Claude account in advance, see [Before the Workshop Begins](#before-the-workshop-begins) above)
-- [X] Quackbot Corpus - [Quackbot Documents](https://www.dropbox.com/scl/fo/w13w5icf9749ew5ijzsu4/AHsXmKk3RVgoCs7elF6LWg8?rlkey=omwjpsaod9e6a8sxgkppng5t2&st=9i0iawkd&dl=0) are available for viewing and downloading via Dropbox; if you need to edit these documents please ask Jeremy for access.
+  - [The Workshop Github
+    repository](https://github.com/Dartmouth-Libraries/quackbot)
+
+      - download the entire repository by selecting the green `CODE` button and "Download ZIP". Navigate to your Downloads folder, unzip this newly downloaded folder, and move it to an appropriate place on your hard drive or cloud server.
+
+  - [ ] Quackbot prototypes (saved as Projects in Claude) 
     
+    - *we will add all registrants to these prototypes which are stored as Claude Projects (but please set up your Dartmouth Claude account in advance, see [Before the Workshop Begins](#before-the-workshop-begins) above)*
+  
+  - [X] Quackbot Corpus - [Quackbot Documents](https://www.dropbox.com/scl/fo/w13w5icf9749ew5ijzsu4/AHsXmKk3RVgoCs7elF6LWg8?rlkey=omwjpsaod9e6a8sxgkppng5t2&st=9i0iawkd&dl=0) are available for viewing and downloading via Dropbox; if you need to edit these documents please ask Jeremy for access.
+
+- review our other workshops at [dartgo.org/RRADworkshops](https://dartgo.org/RRADworkshops) (many new workshops coming Winter Term. Stay tuned!)
+  
 * [ ] (QR code below)
 
 <img src="images/qr-welcome-code.png" data-fig-alt="workshop QR code"
