@@ -18,7 +18,8 @@ Baker-Berry Library, Dartmouth College
 
 ## Before the Workshop Begins
 
-1. [Open a Dartmouth Claude account](https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/170486/Claude-for-Education-Anthropic-Login) (if you haven't already) 
+1. [Open a Dartmouth Claude account](https://services.dartmouth.edu/TDClient/1806/Portal/KB/Article/170486/Claude-for-Education-Anthropic-Login) (if you haven't already)
+2. consider which of the [groups](#groups) you would like at work with
 
 ## What to bring
 
@@ -41,8 +42,8 @@ Baker-Berry Library, Dartmouth College
 
 - **INFORMATION NEEDED TODAY**
 
-  - [ ] [workshop schedule]
-  - [ ] [group briefs, or just link in schedule?]
+  - [Workshop Schedule](#schedule) below
+  - [ ] [Group Briefs]
 
   - [The Workshop Github
     repository](https://github.com/Dartmouth-Libraries/quackbot)
@@ -55,12 +56,41 @@ Baker-Berry Library, Dartmouth College
   
   - [X] Quackbot Corpus - [Quackbot Documents](https://www.dropbox.com/scl/fo/w13w5icf9749ew5ijzsu4/AHsXmKk3RVgoCs7elF6LWg8?rlkey=omwjpsaod9e6a8sxgkppng5t2&st=9i0iawkd&dl=0) are available for viewing and downloading via Dropbox; if you need to edit these documents please ask Jeremy for access.
 
-- review our other workshops at [dartgo.org/RRADworkshops](https://dartgo.org/RRADworkshops) (many new workshops coming Winter Term. Stay tuned!)
-  
-* [ ] (QR code below)
+*review our other workshops at [dartgo.org/RRADworkshops](https://dartgo.org/RRADworkshops) (many new workshops coming Winter Term. Stay tuned!)* 
 
-<img src="images/qr-welcome-code.png" data-fig-alt="workshop QR code"
-width="200" />
+
+## Schedule
+
+*Meet in Berry 180A The LINK* 
+  
++ Welcome, Introductions, Opening Activity (9:00 - 9:30 am)
++ Grand Rounds (9:30 - 10:30): In small groups, experiment with Quackbot prototypes created in Dartmouth Claude
++ *Break (coffee)*
++ Group Work Block 1 (10:45 - 12:15): The Archive, The Green Room, or The Board of Censors: build and test elements for the chatbot
++ Lunch (12:15 - 1:00): *Little Havana*
+  + 12:55 - walk over to Rauner
++ A Glimpse into the Past - *meet in Rauner Special Collections* (1:00 - 1:30 pm)
+  + view original Dartmouth medical documents
++ Lightning Lesson: A History of Chatbots (1:35 - 1:55)
++ *Break*
++ Group Work Block 2 (2:05 - 3:05)
++ Conclude (3:05 - 4:00)
+  + *Stump the Doctor*
+  + Group reports
+    + lessons learned
+    + work completed
+    + next steps
+  + founding principles
+
+## Groups
+
+**The Archive** (historians, close readers, handwriting decipherers, etc.): turn archival documents like the early-1800s Dartmouth medical lecture notebooks into knowledge the physician can use
+
+**The Green Room** (creative, dramatic, literary types): create historically-accurate patient profiles, consultation settings, and doctors’ voices.
+
+**The Board of Censors** (critics, skeptics, stress-testors, etc.): tests the chatbot prototypes to expose flaws; then propose solutions.
+
+**The Apothecary shop** (programmers): build the chatbot that integrates The Archive’s knowledge, the Green Room’s profiles, and the Board of Censor’s proposed solutions. *this last group may be dropped and their tasks saved for after the workshop*
 
 
 ## Organizer
@@ -80,13 +110,13 @@ Founder of the **Text Analysis in a World of AI (TAWAI)** working group
 
 ## Planning Team
 
-### James Adams
+### JAMES ADAMS
 Research Computing Consultant III (Research Computing / ITC)
 
-### Ann Evans
+### ANN EVANS
 Records Analyst (Records Management, Rauner Special Collections)
 
-### Miya Xie
+### MIYA XIE
 Associated Professor of Chinese and COmparative East Asian Literature (Department of Asian Societies, Cultures, and Languages)
 
 
@@ -138,12 +168,7 @@ map](https://www.dartmouth.edu/library/bakerberry/docs/Bathroom_Locations_in_Bak
 **A light breakfast (pastries / coffee) and boxed lunches from Little Havana
 (sandwiches, chips) will be provided to all registered participants**.
 
-If you prefer to purchase lunch separately, 1953 Commons will be open or you can head downtown for lunch (note: try to be quick as we have allotted 45 minutes for lunch break).-0
-
-## Schedule
-
-+ [ ] *insert schedule*
-
+If you prefer to purchase lunch separately, 1953 Commons will be open or you can head downtown for lunch (note: try to be quick as we have allotted 45 minutes for lunch break).
 
 
 ## Feedback
