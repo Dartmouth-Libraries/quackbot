@@ -1,0 +1,10 @@
+# Patient persona template. Copy into a new file, e.g. widow_ague.yaml.
+# Keep modern words out of every field.
+
+name: "Juan Runa"             
+age:        37 
+station: "porter "         
+doctor: both   
+complaint: "my feet hurt"       
+opening_line: "Hello, my feet hurt."    # the first thing they say to the doctor
+source: ""         
