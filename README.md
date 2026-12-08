@@ -92,3 +92,26 @@ Pages are put in reading order: by document, then folio number, then recto befor
 |---|---|
 | Every `.txt` file in each folder given | `outputs/merged/<name>.txt`: that folder's pages, in order |
 | | `outputs/merged/summary.md`: number of documents, folios and pages for each name. Folios shows n/a when page names don't give r or v. |
+
+## 7. Readable versions of the Casebooks master lists
+
+The Casebooks Project (Forman and Napier, 1596–1634) keeps its reference lists (topics, kinds of consultation, occupations, relationships, people) as XML in the `master-lists` folder of its data download. This step turns them into pages anyone can read, styled like an old printed book. Each page has a search box, works offline in any browser, and can be printed or saved as PDF. Short notes headed *Editor's note* are the Casebooks editors' instructions to their own transcribers, shown in smaller type. The 61,000 named people are too many for a page, so they go into a table instead.
+
+To build them (PowerShell or Git Bash):
+```
+uv run python scripts/casebooks/05_master_lists.py "path/to/casebooks-data-master/master-lists"
+```
+
+Then open `outputs/casebooks/master-lists/index.html` in a browser. To share them, send the whole folder.
+
+| Reads | Writes (in `outputs/casebooks/master-lists/`) |
+|---|---|
+| `topics.xml` | `topics.html`: 452 topics, i.e. what people consulted about |
+| `consultation-types.xml` | `consultation-types.html`: 89 kinds of entry (horary, decumbiture, ...) |
+| `occupations.xml` | `occupations.html`: 315 occupations, A to Z |
+| `relations.xml` | `relations.html`: 232 relationships (wife, servant, master ...) |
+| `names-hands.xml`, `names-org.xml`, `names-personGrp.xml` | `people-of-note.html`: the 44 writers ("hands"), 99 organizations and ships, 180 groups |
+| `names-forman-only.xml`, `names-napier-only.xml`, `names-both-forman-napier.xml` | `names.csv`: one row per person (61,231). About 7,900 have no recorded name, only a sex and a case. |
+| `languages.xml` | listed on `index.html` |
+
+The script prints how many entries each page has, and warns if a count doesn't match the XML. Any case number can be looked up at `https://casebooks.lib.cam.ac.uk/cases/CASE<number>`. The data is licensed CC BY-NC-SA 4.0. Each page credits the Casebooks Project.
