@@ -4,7 +4,7 @@ Dartmouth Libraries
 <!--to render this document as both .pdf and .md enter the following in the terminal: quarto render docs/workshop-09-2026_welcome-doc.qmd-->
 
 The **Dartmouth Libraries** (Dartmouth Libraries and Research
-Computing) are pleased to welcome you to our **Quackboth Hackathon** (or *Quackathon*). 
+Computing) are pleased to welcome you to our **Quackbot Hackathon** (or *Quackathon*). 
 
 This document and other hackathon materials may be found at [dartgo.org/2026-quackathon](https://dartgo.org/2026-quackathon).
 
