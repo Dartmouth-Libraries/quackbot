@@ -1,0 +1,28 @@
+﻿theme,file,full_cases,napier,forman,dated_1620_1634,treatment_left_out,common_topics,napier_1620_1634_cases_with_top_topic
+chastity diseases,themes/chastity-diseases.md,44,44,0,22,31,unspecifiedPassions; fallingSickness; heart,1876
+pregnancy and fertility,themes/pregnancy-and-fertility.md,37,20,17,5,7,pregnancy; fertility; disease,451
+witchcraft,themes/witchcraft.md,31,30,1,13,12,witchcraftSufferedMedical; witchcraftSuspect; unspecifiedPassions,875
+mind-gut,themes/mind-gut.md,27,27,0,1,11,unspecifiedPassions; mind; stomach,1876
+angels,themes/angels.md,26,26,0,0,22,requestingTreatment; pregnancy; worms,347
+frenzy,themes/frenzy.md,25,25,0,0,0,frantic; mad; despair,30
+childbirth and after,themes/childbirth-and-after.md,22,22,0,7,11,witchcraftSufferedMedical; unspecifiedPassions; witchcraftSuspect,875
+devil/haunted/possessed,themes/devil-haunted-possessed.md,20,20,0,7,9,unspecifiedPassions; devil; witchcraftSufferedMedical,1876
+love,themes/love.md,20,17,3,3,7,unspecifiedPassions; romanticRelations; witchcraftSufferedMedical,1876
+venereal disease,themes/venereal-disease.md,20,20,0,1,4,gonorrhoea; morbusGallicus; head,42
+finances and family,themes/finances-and-family.md,18,17,1,6,11,unspecifiedPassions; mind; generalFuture,1876
+bad marriages,themes/bad-marriages.md,17,13,4,8,5,maritalRelations; unspecifiedPassions; generalFuture,26
+animals,themes/animals.md,16,14,2,10,7,witchcraftSufferedMedical; unspecifiedPassions; witchcraftSuspect,875
+dreams/visions/voices,themes/dreams-visions-voices.md,13,13,0,6,5,seeingThings; witchcraftSufferedMedical; hearingThings,4
+troubled in mind,themes/troubled-in-mind.md,12,12,0,3,5,mind; temptedAndSuicidal; troubled,141
+women in service,themes/women-in-service.md,12,10,2,1,3,occupation; legs; lossAndTheft,8
+sleeping and waking,themes/sleeping-and-waking.md,11,11,0,8,7,melancholy; unspecifiedPassions; mad,163
+miscellaneous,themes/miscellaneous.md,10,10,0,4,4,unspecifiedPassions; fretting; choler,1876
+senseless/speechless/sleepless,themes/senseless-speechless-sleepless.md,9,9,0,2,2,sleeplessness; speechless; disease,85
+tied/chained/restrained,themes/tied-chained-restrained.md,9,9,0,3,5,unspecifiedPassions; idleTalk; witchcraftSufferedMedical,1876
+can beget no child,themes/can-beget-no-child.md,8,2,6,1,0,fertility; maritalProspects; disease,32
+study,themes/study.md,7,7,0,5,3,unspecifiedPassions; brainPassions; distemperedPassions,1876
+trauma,themes/trauma.md,7,7,0,3,4,trauma; greenSickness; nausea,167
+physic and treatment,themes/physic-and-treatment.md,6,5,1,3,2,disease; witchcraftSufferedMedical; witchcraftSuspect,36
+taken in by mouth,themes/taken-in-by-mouth.md,6,6,0,2,3,witchcraftSufferedMedical; witchcraftSuspect; unspecifiedPassions,875
+paternity,themes/paternity.md,4,2,2,1,0,paternity; legalMatters; clearingName,1
+Uncategorized,themes/uncategorized.md,1,1,0,0,0,unspecifiedPassions,1876

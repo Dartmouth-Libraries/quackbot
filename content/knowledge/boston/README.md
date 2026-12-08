@@ -6,7 +6,7 @@ This folder has the same layout as `content/knowledge/dartmouth/`, so he can be 
 
 ## How to curate from the Casebooks
 
-Steps 1–3 are built. Step 4 and writing the packs are still to do.
+Steps 1–4 are built. Writing the packs is still to do: start with `outputs/casebooks/themes_summary.csv` and the theme files.
 
 ### Two kinds of source, two jobs
 
@@ -43,14 +43,25 @@ Run each step from the repository folder (PowerShell or Git Bash), with the path
 | 1. `scripts/casebooks/01_parse.py` | Keeps Napier's 1620–1634 cases and turns each into one row of a table: case number, date, who asked and who the question was about (name, sex, age, occupation), the edition's topics, whether a judgment, treatment or recipe is recorded, other notes (such as urine sent), notes beside the chart, and the question text in modernised spelling. Checks that case numbers are unique and dates are in range, and prints how much of each column is empty. About two minutes. | `cases/` | `data/processed/casebooks_napier_1620-1634.csv` |
 | 2. `scripts/casebooks/02_download_full_cases.py` | Saves every post from the Casebooks blog, using WordPress.com's public posts API. Skips posts already saved, so it can be re-run to pick up new ones. | the blog | `full_cases/` in Dropbox |
 | 3. `scripts/casebooks/03_extract_full_cases.py` | Takes the plain text of each post and adds the case's facts from its XML (practitioner, date, manuscript, patient, topics, chart notes). Joins cases the blog posted twice, and flags cases where the blog left the treatment out. | `full_cases/` and `cases/` | `data/processed/casebooks_full_cases.csv` |
-| 4. `scripts/casebooks/04_summarize.py` (to build) | Counts the commonest topics in the large table, lists the full cases for each blog theme, and draws a few example cases per pack, with a fixed random seed so the same cases come out each time. | both tables | `outputs/casebooks/` |
+| 4. `scripts/casebooks/04_summarize.py` | Writes reading material for pack writers (listed below). Takes a few seconds. | both tables | `outputs/casebooks/` |
 | 5. Write the packs (people, not code) | Write packs following the blog's themes, the commonest first. Use `content/knowledge/dartmouth/packs/_template.md` as the model. Cite CASE numbers in place of folios, keep each pack to about 800–1,100 words, and check every quotation against the page image. | step 4's outputs | `packs/*.md` |
 
 ```
 uv run python scripts/casebooks/01_parse.py "path/to/cambridge_quack_casebooks_1600s/cases"
 uv run python scripts/casebooks/02_download_full_cases.py "path/to/cambridge_quack_casebooks_1600s/full_cases"
 uv run python scripts/casebooks/03_extract_full_cases.py "path/to/cambridge_quack_casebooks_1600s/full_cases" "path/to/cambridge_quack_casebooks_1600s/cases"
+uv run python scripts/casebooks/04_summarize.py
 ```
+
+What step 4 writes, in `outputs/casebooks/`:
+
+| File | What it is | Use it for |
+|---|---|---|
+| `themes/<theme>.md` | Every full case in one blog theme, oldest first, with its source, patient, topics and an edition link | Reading and quoting when writing that theme's pack |
+| `themes_summary.csv` | One row per theme: number of cases, how many by Napier and Forman, how many dated 1620–1634, how many with the treatment left out, the commonest edition topics, and how many of Napier's 1620–1634 cases share the top topic | Choosing which packs to write first |
+| `topic_counts.csv` | Every edition topic, with its count in Napier's 1620–1634 table and among the full cases | Seeing what was common and what the blog under- or over-represents |
+| `practice_in_numbers.md` | Who came to Napier in 1620–1634 and how (sex, age, who asked, urine, kinds of consultation, commonest topics) | A "practice in numbers" pack, and checking the doctor's claims |
+| `sample_cases.csv` | 20 random cases for each of the 15 commonest specific topics (300 in all), with a fixed seed | Building test patients |
 
 The code that reads a case's XML file is shared by steps 1 and 3, in `src/quackbot/casebooks.py`.
 
@@ -71,6 +82,13 @@ The code that reads a case's XML file is shared by steps 1 and 3, in `src/quackb
 - **Short:** a median of 88 words per case, the longest 531.
 - **Treatment often missing:** the blog left the treatment out of 179 cases.
 - **Themes with the most cases:** chastity diseases (42), pregnancy and fertility (37), witchcraft (31), mind and gut (27), angels (26), frenzy (25), childbirth (21), love (20), venereal disease (20), devil, haunted or possessed (20).
+
+### What step 4 found (8 December 2026)
+
+- **Napier's patients, 1620–1634:** 54% women and 44% men. The median recorded age is 31, and most patients were in their 20s (26%) or 30s (20%). Urine is mentioned in 31% of cases, and 96% of consultations were horary (a chart cast for the hour of the question).
+- **The themes with the most full cases are mostly Napier's:** all 44 "chastity diseases" cases, 30 of 31 witchcraft cases, and all 25 frenzy cases. Forman's cases cluster in "pregnancy and fertility" (17 of 37) and "can beget no child" (6 of 8).
+- **Some themes have no cases from 1620–1634:** angels and frenzy, for example. A pack on those would draw only on earlier years.
+- **The "how common" column is a rough guide.** It counts Napier's 1620–1634 cases sharing a theme's top edition topic. Several themes share the broad topic "unspecifiedPassions" (troubled mind), so they show the same number.
 
 Later, when there are more packs than fit comfortably in the prompt, the doctor could load only the packs that match the patient's complaint. With the Casebooks that is a simple lookup on the tagged topics or blog themes, with no search engine needed.
 
