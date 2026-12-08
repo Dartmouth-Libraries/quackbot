@@ -255,3 +255,6 @@ runs/*
 
 # Held-out passages live on the shared drive, never in this repository
 holdout/
+
+# The large Casebooks table (about 7 MB) is rebuilt by scripts/casebooks/01_parse.py
+data/processed/casebooks_napier_*.csv

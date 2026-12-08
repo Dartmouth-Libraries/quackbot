@@ -5,6 +5,7 @@ description = "Dr. Quackbot: historical roleplay doctors built from Dartmouth's 
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "openai>=3.59.0",
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0.4",
