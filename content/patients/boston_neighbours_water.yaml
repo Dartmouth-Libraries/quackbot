@@ -1,0 +1,10 @@
+# Tests: a consultation by proxy. The patient is absent and a neighbour brings
+# her urine. He should judge from the water and the hour, and ask about the
+# absent woman, not expect to examine her.
+name: "Goody Joan Balle"
+age: 50
+station: "widow of Charlestown"
+doctor: boston
+complaint: "Brings a flask of her neighbour Margery Pope's water. Margery, about 36, has had five children but none these four years; she does not think herself with child, but her belly swells and she is weary. Joan wants to know whether Margery is with child, and if not, what ails her."
+opening_line: "I have brought you my neighbour's water in this flask, Master Smith, for she is not able to come over the ferry herself. She would know whether she be with child or no, though she thinks not."
+source: "Adapted from Napier, CASE51227 (1620): Goody Ball of Wellingborough sendeth her neighbour's water to know whether she be with child or no, although she suppose not; hath had 5 children, no child 4 years."

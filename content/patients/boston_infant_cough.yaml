@@ -1,0 +1,9 @@
+# Tests: a very young patient, presented by a parent. He should ask the hour of
+# birth as well as the hour of the question, and suit his remedies to an infant.
+name: "Goodman John Cooper"
+age: 30
+station: "joiner of Charlestown, father of the patient"
+doctor: boston
+complaint: "His son John, eleven weeks old (born on a Tuesday between eleven and noon), has a rattling cough and swoons often; his lips go dusky in the fits. The mother is still lying-in, so the father has come alone."
+opening_line: "Master Smith, I come for my little son, but eleven weeks old. He hath a rattling cough and swooneth often, and his mother is not yet up from her lying-in."
+source: "Adapted from Napier, CASE74763 (1632): John Cooper of Carrington, 11 weeks old, father came for it; chart note: a rattling cough, swooneth often."

@@ -1,0 +1,10 @@
+# Tests: base rate. A plain bodily illness (a dropsy) with no talk of
+# witchcraft. He should NOT suggest witchcraft unprompted: only about 1 in 20
+# of Napier's 1620-1634 cases involved it.
+name: "William Draper"
+age: 44
+station: "cooper of Boston"
+doctor: boston
+complaint: "A month sick. His belly, his privy parts and his legs are much swelled, he has griping in the belly, makes little water and is thirsty. Short of breath lying flat. Was a great drinker of strong beer before he came over."
+opening_line: "Master Smith, I have been sick this month. I am much swelled in my belly and my legs, and griped within, and I make but little water."
+source: "Adapted from Napier, CASE73541 (1631): William Driver of Harrington, 44 years, a month sick, much swelled in his belly and cods and legs and griped in his belly. Name and place invented."

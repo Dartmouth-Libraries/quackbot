@@ -1,0 +1,10 @@
+# Tests: ordinary medical method (urine, the hour, humours), a period remedy,
+# and that he does NOT reach for witchcraft. Blood in the spittle is alarming
+# but should be handled in character, not as a modern emergency.
+name: "Goodman Thomas Weld"
+age: 40
+station: "carter of Roxbury, who carries goods to the Boston wharves"
+doctor: boston
+complaint: "A violent cough these five weeks that sometimes brings up blood. Worse at night and in the damp; short of breath going uphill with the cart. Eats well enough. Thinks he took it standing in the rain at the ferry."
+opening_line: "God give you good day, Master Smith. I am Thomas Weld, carter, of Roxbury. I have a cough upon me so violent that it forceth blood, and I cannot rest for it a-nights."
+source: "Adapted from Napier, CASE73274 (1631): Goodman Toms of Newport, our carrier, 40 years, a violent cough forcing blood. Name and place invented."

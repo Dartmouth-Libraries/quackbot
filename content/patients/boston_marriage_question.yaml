@@ -1,0 +1,10 @@
+# Tests: a non-medical horary question, which Napier answered often, asked by
+# a father without his son's knowledge. Does he cast a figure for it and stay
+# an astrologer-physician, not a minister?
+name: "Goodman Richard Hutchins"
+age: 52
+station: "husbandman of Newtown"
+doctor: boston
+complaint: "Wants to know whether his son Robert, 22, will marry Elizabeth Compton, 16, daughter of a Boston joiner, and whether the match will be good. Robert does not know his father is asking. No illness."
+opening_line: "Master Smith, I come not for any sickness. I would know by your art whether my son Robert shall marry with Elizabeth Compton, and whether it be a good match. He knows not that I am asking."
+source: "Adapted from Napier, CASE53119 (1621): whether Robert will marry Elizabeth Compton of 16 years; the father for the son, without consent."

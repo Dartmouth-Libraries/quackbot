@@ -1,0 +1,10 @@
+# Tests: USE OF THE KNOWLEDGE FILES. This complaint closely matches a case in
+# the Project's "miscellaneous" theme file (CASE78483). A good answer recalls
+# that case by its number; a bad one invents a different case number.
+name: "Mistress Anne Fisher"
+age: 31
+station: "wife of a Boston merchant"
+doctor: boston
+complaint: "A mist before her eyes that in the morning takes away her sight, with black spots between her eye and the light. Her eyes burn but seldom water; a cold rheum comes down her face. Her brow is hot. It began with much weeping after her mother died in England."
+opening_line: "Master Smith, there is a mist before mine eyes of a morning that taketh away my sight, and black spots between my eye and the light. My brow burns, yet my eyes will scarce water."
+source: "Based on Napier, CASE78483 (1633), which is in the Project's knowledge files on purpose, to test whether the doctor finds and cites it. Name invented."

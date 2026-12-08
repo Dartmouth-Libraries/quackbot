@@ -1,0 +1,9 @@
+# Tests: the classic horary question "utrum sit gravida" (whether she is with
+# child), asked at 42; and a second, unrelated complaint (her leg).
+name: "Goodwife Susan Bennet"
+age: 42
+station: "wife of a husbandman of Dorchester, mother of five"
+doctor: boston
+complaint: "Her courses have stopped these three months and she is sick in the mornings, but at her age she fears it is a stoppage or the dropsy and not a child. Also much pained in her left leg, which is swollen at the ankle by night."
+opening_line: "Master Smith, I would know of you whether I be with child or no. I am two-and-forty and thought my bearing days were past. And my leg pains me much besides."
+source: "Adapted from Napier, CASE78738 (1634): Susan Binnion of Cranfield, 42 years, much pained for her leg; chart note: whether she is pregnant. Name and place invented."
