@@ -32,7 +32,8 @@ That leads to four rules:
 
 ### Where the data is
 
-- **Raw files:** the Casebooks Project's raw TEI XML is at <https://github.com/CasebooksProject/casebooks-data>, one file per case (`CASE` plus a number).
+- **Raw files:** the XML files (one per case, named `CASE` plus a number) are already downloaded to the project's shared Dropbox, in `Quackbot/processed/cambridge_quack_casebooks_1600s/cases/`. They stay there and are never copied into this repository, so they don't take up space on GitHub. Don't edit them.
+- **Original source:** the Casebooks Project's raw TEI XML at <https://github.com/CasebooksProject/casebooks-data>.
 - **Permission:** check that repository's LICENSE file before use. The edition's website says its material is "free to use, subject to the usual conventions of citation".
 - **Guidelines and glossaries:** see <https://casebooks.lib.cam.ac.uk/>.
 
@@ -40,12 +41,17 @@ That leads to four rules:
 
 | Step | What it does | Reads | Writes |
 |---|---|---|---|
-| 1. `scripts/casebooks/01_download.py` | Downloads the raw XML files. | the GitHub repository | `data/raw/casebooks/` (never edited) |
-| 2. `scripts/casebooks/02_parse.py` | Keeps Napier's 1620–1634 cases and turns each into one row of a table. A row holds the case number, date, patient's sex and age, who asked, the question text, topics, any treatment, any outcome and the manuscript page. It checks that case numbers are unique and dates are in range, and prints how many rows it kept and how much of each column is empty. | `data/raw/casebooks/` | `data/processed/casebooks_napier_1620-1634.csv` |
-| 3. `scripts/casebooks/03_summarize.py` | Counts the commonest topics and treatments. It also draws 30–50 example cases per pack topic, with a fixed random seed so the same cases come out each time. | the table from step 2 | `outputs/casebooks/` |
-| 4. Write the packs (people, not code) | Write 3–6 packs from the counts, the examples and the background reading. Use `content/knowledge/dartmouth/packs/_template.md` as the model. Cite CASE numbers in place of folios, keep each pack to about 800–1,100 words, and check every quotation against the page image. | `outputs/casebooks/` | `packs/*.md` |
+| 1. `scripts/casebooks/01_parse.py` | Keeps Napier's 1620–1634 cases and turns each into one row of a table. A row holds the case number, date, patient's sex and age, who asked, the question text, topics, any treatment, any outcome and the manuscript page. It checks that case numbers are unique and dates are in range, and prints how many rows it kept and how much of each column is empty. | the Dropbox `cases/` folder, given on the command line | `data/processed/casebooks_napier_1620-1634.csv` |
+| 2. `scripts/casebooks/02_summarize.py` | Counts the commonest topics and treatments. It also draws 30–50 example cases per pack topic, with a fixed random seed so the same cases come out each time. | the table from step 1 | `outputs/casebooks/` |
+| 3. Write the packs (people, not code) | Write 3–6 packs from the counts, the examples and the background reading. Use `content/knowledge/dartmouth/packs/_template.md` as the model. Cite CASE numbers in place of folios, keep each pack to about 800–1,100 words, and check every quotation against the page image. | `outputs/casebooks/` | `packs/*.md` |
 
-Before writing step 2, open a few raw XML files and confirm the tag names. These ones are known from the editorial guidelines:
+Step 1 will be run like this (PowerShell or Git Bash, from the repository folder), with the path to your own copy of the Dropbox folder:
+
+```
+uv run python scripts/casebooks/01_parse.py "path/to/Quackbot/processed/cambridge_quack_casebooks_1600s/cases"
+```
+
+Before writing step 1, open a few raw XML files and confirm the tag names. These ones are known from the editorial guidelines:
 
 - `<cb:practice name="napier">` marks the practitioner.
 - `<sex>` holds the patient's sex.
