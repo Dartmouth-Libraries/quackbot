@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter to The Archive</title><style>
+@page { size: Letter; margin: 0; }
+:root { --ink:#2b1d0e; --faded:#6b5536; --rubric:#8b1a1a; --paper:#f4ead3; --rule:#b89b6a; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { background: #d9c9a3; }
+body { margin: 0; color: var(--ink);
+  font-family: Garamond, "EB Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12pt; line-height: 1.42; }
+.sheet { max-width: 8.5in; margin: 2rem auto; padding: .6in .8in .6in;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: radial-gradient(ellipse at center, #faf3e0 0%, var(--paper) 60%, #e8d8b4 100%);
+  box-shadow: 0 0 0 1px #c9b285, 0 0 40px rgba(60,40,10,.35); }
+a { color: var(--rubric); }
+h1, h2, h3 { font-weight: normal; font-variant: small-caps; letter-spacing: .04em; }
+.title { text-align: center; border: 3px double var(--ink); padding: .8rem 1rem; margin-bottom: 1rem; }
+.title .society { font-variant: small-caps; letter-spacing: .14em; font-size: 11pt; }
+.title h1 { font-size: 22pt; margin: .2rem 0; color: var(--rubric); line-height: 1.1; }
+.title .sub { font-style: italic; }
+.title .imprint { font-variant: small-caps; letter-spacing: .12em; margin-top: .6rem; font-size: 10pt; }
+.fleuron { text-align: center; color: var(--rubric); font-size: 15pt; margin: 1.1rem 0; letter-spacing: .8rem; }
+.dateline { text-align: right; font-style: italic; margin-bottom: .6rem; }
+.salutation { margin-bottom: .5rem; }
+.letter p { margin: 0 0 .45rem; text-indent: 1.5em; text-align: justify; hyphens: auto; }
+.letter p.salutation, .letter p.noindent { text-indent: 0; }
+.letter > p.first::first-letter { float: left; font-size: 40pt; line-height: .85;
+  padding: .2rem .4rem 0 0; color: var(--rubric); }
+.closing { margin: .6rem 0 0 45%; text-indent: 0 !important; }
+.closing .sig { font-variant: small-caps; letter-spacing: .06em; display: block; margin-top: .3rem; }
+.leaf { margin: 1rem .3in 0; padding: .7rem 1.1rem .8rem; background: rgba(110,75,25,.10);
+  border: 1px solid var(--rule); box-shadow: 2px 3px 0 rgba(90,60,20,.18);
+  font-family: "Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic; font-size: 11pt; line-height: 1.38; break-inside: avoid; }
+.leaf .label { font-style: normal; font-variant: small-caps; letter-spacing: .1em; color: var(--rubric);
+  text-align: center; font-size: 10pt; margin-bottom: .5rem; }
+.leaf p { margin: 0 0 .5rem; }
+.leaf .sig { text-align: right; font-variant: small-caps; font-style: normal; }
+.instructions { break-before: page; }
+.instructions h2 { color: var(--rubric); font-size: 18pt; text-align: center; margin: 0 0 .6rem;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .2rem 0; }
+.instructions h3 { font-size: 14pt; margin: 1.2rem 0 .3rem; border-bottom: 1px dotted var(--rule);
+  break-after: avoid; }
+.instructions p, .instructions li { margin: .2rem 0; }
+.instructions ul, .instructions ol { margin: .2rem 0 .4rem; padding-left: 1.4rem; }
+.charge { font-style: italic; text-align: center; margin: 0 0 .8rem; }
+dl.particulars { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: .4rem 0 .8rem; }
+dl.particulars dt { font-variant: small-caps; color: var(--rubric); }
+dl.particulars dd { margin: 0; }
+.due { margin: .5rem 0 .3rem; padding: .35rem .7rem; border-left: 3px solid var(--rubric);
+  background: rgba(139,26,26,.06); break-inside: avoid; }
+.due b { font-variant: small-caps; color: var(--rubric); font-weight: normal; letter-spacing: .04em; }
+.gloss { font-size: 10pt; color: var(--faded); }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: rgba(120,90,40,.12);
+  padding: 0 .2em; border-radius: 2px; }
+footer { margin-top: 1.6rem; font-size: 9pt; color: var(--faded); text-align: center;
+  border-top: 1px solid var(--rule); padding-top: .5rem; }
+@media print { html, body { background: #efe3c6; } .sheet { margin: 0; box-shadow: none; max-width: none;
+  min-height: 11in; } }
+
+html, body, .sheet { background: #fff !important; }
+.sheet { box-shadow: none; }
+.leaf { background: none; box-shadow: none; }
+.due { background: none; }
+code { background: #f0f0f0; }
+</style></head>
+<body><div class="sheet">
+<div class="title">
+  <div class="society">The Society of the Green Dragon</div>
+  <h1>To the Gentlemen &amp; Ladies of the Archive</h1>
+  <div class="sub">Being a Letter of Welcome, with Instructions for the Day’s Labours</div>
+  <div class="imprint">Hanover, New-Hampshire · By Candlelight · 1835</div>
+</div>
+
+<div class="dateline">Hanover, Tuesday evening, the 8th of December, 1835.</div>
+
+<div class="letter">
+  <p class="salutation noindent">Learned Friends,</p>
+
+  <p class="first">It gives me no small pleasure to welcome you into our little Society, which, as you know, does not advertise itself in the <em>Dartmouth Gazette</em>. We shall convene on Wednesday the 9th instant in the back parlour of the Green Dragon, upon the Lebanon road, with the shutters drawn and the candles lit. Give the landlord the word <em>Peruvian bark</em> and he will show you through. You will know me by the glass of cold water at my elbow, for I take nothing stronger, tavern or no.</p>
+
+  <p>To you of the Archive I commit the most delicate office of all. Whatever physic I possess is to be found in those notebooks now kept at the College, taken down by candle from the lectures delivered there, my own among them. My memory is not what it was; my rivals would say it was never much. You are to go through those notebooks and decide what I shall know: which fevers, which purges, which doses, set down exactly as my teachers gave them and not improved upon by any later hand.</p>
+
+  <p>Copy faithfully. Where the hand defeats you, say so plainly and do not guess, for a guessed dose has killed more patients than any fever. Where my professors quarrel among themselves (and they quarrel often), tell me how I ought to carry myself. I would have your judgement, too, upon that vexed question of what is learned physic and what is mere quackery: a question on which the members of this Society are perhaps not the best placed to pronounce.</p>
+
+  <p>Your particular instructions follow overleaf. Burn this letter when you have read it, or at the least do not leave it lying upon the bar.</p>
+
+  <p class="closing">I remain, with sincere esteem,<br>your obedient servant,<span class="sig">Reuben Dimond Mussey, M.D., of Hanover</span></p>
+</div>
+
+<div class="leaf">
+  <div class="label">A leaf, folded small and much older, found within the same cover</div>
+  <p>Good Masters, — Greeting from Boston in New England, this 9th of December, Anno 1635. I am given to understand that your Doctor’s books shall be set in order by you, and I pray you be diligent therein. Master Forman, my teacher, kept his casebooks in so close and crabbed a hand that I doubt not they shall vex the readers of after times. Write down what is in the booke and not what ye would wish were there. And if any among you can read the starres as well as a page, I have worke for you here.</p>
+  <div class="sig">Jo. Smith, Practitioner in Physick &amp; Astrologie</div>
+</div>
+
+<div class="instructions">
+  <h2>Instructions for the Archive</h2>
+  <p class="charge">Everything our Hanover physician, Dr. Reuben Dimond Mussey, knows should trace back to the lecture notebooks kept at Dartmouth. You decide what he learns from them.</p>
+
+  <dl class="particulars">
+    <dt>Your leaders</dt><dd>Ann Evans and Jeremy Mikecz (the latter wandering from table to table)</dd>
+    <dt>Your charge</dt><dd>To render the transcribed medical texts into knowledge the physician may use to consult with and treat his patients, and to cite.</dd>
+    <dt>Fit for</dt><dd>Historians, close readers, and all who take pleasure in deciphering a difficult hand.</dd>
+  </dl>
+
+  <h3>The Articles of the Society, binding upon every member</h3>
+  <ol>
+    <li>The doctors do not leave this Society for the present. Carry no links abroad, and make no public exhibition of them.</li>
+    <li>Never confide your own true symptoms or the particulars of your own health to the doctors, not even in jest.</li>
+    <li>You may freely try how the doctors treat patients of every station and origin. But the making of new curated patients who are Indigenous, enslaved, or in service must wait until the Society has taken counsel with its advisors.</li>
+    <li>The holdout folder is sealed, and never goes into a Claude Project. It is kept back so that the doctor may one day be examined upon evidence he has never seen.</li>
+  </ol>
+
+  <h3>Of your first steps</h3>
+  <ul>
+    <li>Fetch the code and papers from the Society’s Common Ledger <span class="gloss">(the Quackbot Github)</span>: press the green <b>Code</b> button, then <b>Download ZIP</b>.</li>
+    <li>Group leaders: a letter has been sent you <span class="gloss">(by email)</span> granting you leave to write in the Ledger. Once it is accepted you may amend files directly upon Github, but amend only those you have been instructed to.</li>
+    <li>Consult the Strong-Room <span class="gloss">(the Quackbot Corpus, on Dropbox)</span>. Do not carry off the whole of it, for it is very great; take away only such documents as you need.</li>
+    <li>Read your instructions with care, and seek out the Head Quack if you require more.</li>
+  </ul>
+
+  <h3>What you shall want at hand</h3>
+  <ul>
+    <li>The Strong-Room <span class="gloss">(Quackbot Corpus, Dropbox)</span>, in its <em>Transcripts</em>: the Dartmouth Medical Notebooks, and select transcriptions of the Cambridge (Quack) Casebooks.</li>
+    <li>The Common Ledger <span class="gloss">(Quackbot Github; your leader must have leave to write in it)</span>:
+      <ul>
+        <li>the Index of Diseases drawn from the Dartmouth notebooks: <code>content/knowledge/dartmouth/disease_index.pdf</code></li>
+        <li>the paper of General Principles: <code>content/knowledge/dartmouth/packs/_draft_general_principles.md</code></li>
+        <li>the blank forms for a disease or ailment: the passage form, <code>content/knowledge/dartmouth/passages/_template.yaml</code>, and the pack form, <code>content/knowledge/dartmouth/packs/_template.md</code></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Of the forenoon</h3>
+  <ol>
+    <li>Agree together upon <b>two diseases</b> to pursue today.
+      <ul>
+        <li>Begin with the Index of Diseases. It was compiled from the notebooks by one of the new reasoning engines <span class="gloss">(an LLM)</span>, and deserves your suspicion accordingly.</li>
+        <li>Mark particularly the diseases most treated of, which stand at the foot of that document.</li>
+        <li>Choose your two from among them.</li>
+      </ul>
+    </li>
+    <li>Read the paper of General Principles. Should there be historians among you, that paper wants your correction.</li>
+    <li>Copy out the passages touching your chosen diseases into the passage form, using the Github web editor, and compare every transcription made by the engine against the image of its page.</li>
+    <li>If the hours allow, complete your first disease pack in the pack form, in the Github web editor.</li>
+    <li>Keep a running list of every error you discover: invented words, marginal notes dropped, spelling modernized, abbreviations misread. It will serve us well hereafter.</li>
+  </ol>
+  <div class="due"><b>To be delivered by the close of the forenoon:</b> at least one finished passage, sent to the Apothecaries, that they may prove the form will serve.</div>
+
+  <h3>Of the afternoon</h3>
+  <p>Make of your passages <b>one context pack for each disease</b>, setting out:</p>
+  <ul>
+    <li>its symptoms;</li>
+    <li>the explanations given of it;</li>
+    <li>its treatments, with the doses as written;</li>
+    <li>where the authorities disagree.</li>
+  </ul>
+  <div class="due"><b>To be delivered by the close of the afternoon:</b> two or three disease packs, or as many as you can complete.</div>
+
+  <h3>Matters left to your own judgement</h3>
+  <ul>
+    <li>When the authorities disagree, how should the physician carry himself? Should he voice his uncertainty, adopt one opinion while acknowledging the other, or cite the competing authorities?</li>
+    <li>How shall we treat of legitimate and illegitimate medical knowledge: the learning of the university set against traditional healing and quackery?</li>
+  </ul>
+
+  <h3>The object of the day</h3>
+  <p>Two or three context packs, each citing its notebook and folio, together with the passages behind them and your list of transcription errors.</p>
+
+  <h3>Counsel</h3>
+  <ul>
+    <li>Copy doses and remedies exactly as written. Do not modernize them.</li>
+    <li>If you cannot read a word, flag it rather than guess.</li>
+    <li>Keep out of the holdout folder.</li>
+  </ul>
+
+  <h3>Hereafter</h3>
+  <p>Continue to build disease packs.</p>
+</div>
+
+<footer>Quackbot Hackathon · Dartmouth Libraries · 9 December 2026. The doctors are historical characters for education and entertainment; nothing they say is medical advice.</footer>
+</div></body></html>

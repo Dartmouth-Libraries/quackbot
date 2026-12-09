@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter to The Apothecary Shop</title><style>
+@page { size: Letter; margin: 0; }
+:root { --ink:#2b1d0e; --faded:#6b5536; --rubric:#8b1a1a; --paper:#f4ead3; --rule:#b89b6a; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { background: #d9c9a3; }
+body { margin: 0; color: var(--ink);
+  font-family: Garamond, "EB Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 12pt; line-height: 1.42; }
+.sheet { max-width: 8.5in; margin: 2rem auto; padding: .6in .8in .6in;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: radial-gradient(ellipse at center, #faf3e0 0%, var(--paper) 60%, #e8d8b4 100%);
+  box-shadow: 0 0 0 1px #c9b285, 0 0 40px rgba(60,40,10,.35); }
+a { color: var(--rubric); }
+h1, h2, h3 { font-weight: normal; font-variant: small-caps; letter-spacing: .04em; }
+.title { text-align: center; border: 3px double var(--ink); padding: .8rem 1rem; margin-bottom: 1rem; }
+.title .society { font-variant: small-caps; letter-spacing: .14em; font-size: 11pt; }
+.title h1 { font-size: 22pt; margin: .2rem 0; color: var(--rubric); line-height: 1.1; }
+.title .sub { font-style: italic; }
+.title .imprint { font-variant: small-caps; letter-spacing: .12em; margin-top: .6rem; font-size: 10pt; }
+.fleuron { text-align: center; color: var(--rubric); font-size: 15pt; margin: 1.1rem 0; letter-spacing: .8rem; }
+.dateline { text-align: right; font-style: italic; margin-bottom: .6rem; }
+.salutation { margin-bottom: .5rem; }
+.letter p { margin: 0 0 .45rem; text-indent: 1.5em; text-align: justify; hyphens: auto; }
+.letter p.salutation, .letter p.noindent { text-indent: 0; }
+.letter > p.first::first-letter { float: left; font-size: 40pt; line-height: .85;
+  padding: .2rem .4rem 0 0; color: var(--rubric); }
+.closing { margin: .6rem 0 0 45%; text-indent: 0 !important; }
+.closing .sig { font-variant: small-caps; letter-spacing: .06em; display: block; margin-top: .3rem; }
+.leaf { margin: 1rem .3in 0; padding: .7rem 1.1rem .8rem; background: rgba(110,75,25,.10);
+  border: 1px solid var(--rule); box-shadow: 2px 3px 0 rgba(90,60,20,.18);
+  font-family: "Book Antiqua", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic; font-size: 11pt; line-height: 1.38; break-inside: avoid; }
+.leaf .label { font-style: normal; font-variant: small-caps; letter-spacing: .1em; color: var(--rubric);
+  text-align: center; font-size: 10pt; margin-bottom: .5rem; }
+.leaf p { margin: 0 0 .5rem; }
+.leaf .sig { text-align: right; font-variant: small-caps; font-style: normal; }
+.instructions { break-before: page; }
+.instructions h2 { color: var(--rubric); font-size: 18pt; text-align: center; margin: 0 0 .6rem;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .2rem 0; }
+.instructions h3 { font-size: 14pt; margin: 1.2rem 0 .3rem; border-bottom: 1px dotted var(--rule);
+  break-after: avoid; }
+.instructions p, .instructions li { margin: .2rem 0; }
+.instructions ul, .instructions ol { margin: .2rem 0 .4rem; padding-left: 1.4rem; }
+.charge { font-style: italic; text-align: center; margin: 0 0 .8rem; }
+dl.particulars { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: .4rem 0 .8rem; }
+dl.particulars dt { font-variant: small-caps; color: var(--rubric); }
+dl.particulars dd { margin: 0; }
+.due { margin: .5rem 0 .3rem; padding: .35rem .7rem; border-left: 3px solid var(--rubric);
+  background: rgba(139,26,26,.06); break-inside: avoid; }
+.due b { font-variant: small-caps; color: var(--rubric); font-weight: normal; letter-spacing: .04em; }
+.gloss { font-size: 10pt; color: var(--faded); }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: rgba(120,90,40,.12);
+  padding: 0 .2em; border-radius: 2px; }
+footer { margin-top: 1.6rem; font-size: 9pt; color: var(--faded); text-align: center;
+  border-top: 1px solid var(--rule); padding-top: .5rem; }
+@media print { html, body { background: #efe3c6; } .sheet { margin: 0; box-shadow: none; max-width: none;
+  min-height: 11in; } }
+</style></head>
+<body><div class="sheet">
+<div class="title">
+  <div class="society">The Society of the Green Dragon</div>
+  <h1>To the Masters of the Apothecary Shop</h1>
+  <div class="sub">Being a Letter of Welcome, with Instructions for the Day’s Labours</div>
+  <div class="imprint">Hanover, New-Hampshire · By Candlelight · 1835</div>
+</div>
+
+<div class="dateline">Hanover, Tuesday evening, the 8th of December, 1835.</div>
+
+<div class="letter">
+  <p class="salutation noindent">Worthy Compounders,</p>
+
+  <p class="first">You are most welcome among us. The Society meets on Wednesday the 9th instant in the back parlour of the Green Dragon, upon the Lebanon road, by candlelight and with the shutters drawn. Give the landlord the word <em>Peruvian bark</em> and he will show you through. You will know me by the glass of cold water at my elbow, for I take nothing stronger, tavern or no. You will find the corner table furnished with a lamp, for I am told your work wants good light and a great deal of coffee, a beverage I cannot in conscience recommend.</p>
+
+  <p>Every physician depends upon his apothecary, and I more than most. The Archive will bring you my learning, in packets; the Green Room will bring you my patients and the furniture of my room; the Board of Censors will bring you a list of my faults, which I expect to be long. It falls to you to compound all these into one preparation, and to make me, as I am informed, “run upon our own machines”. I do not understand the phrase, and I am not certain I approve of it, but I place myself in your hands.</p>
+
+  <p>One request I make particularly. Contrive that the Society may see me both with my learning and without it, the same patient before and after, so that all may judge whether the notebooks have done me any good. And keep a fair copy of every consultation, as any careful apothecary keeps his day-book.</p>
+
+  <p>Your particular instructions follow overleaf. Measure twice, and pour once.</p>
+
+  <p class="closing">I remain, with sincere esteem,<br>your obedient servant,<span class="sig">Reuben Dimond Mussey, M.D., of Hanover</span></p>
+</div>
+
+<div class="leaf">
+  <div class="label">A leaf, folded small and much older, found within the same cover</div>
+  <p>Good Apothecaries, — From Boston in New England, the 9th of December, Anno 1635. My master Forman did distil his own waters and compound his own powders, and trusted no man’s shop but his own; I would ye were as careful. When your Hanover Doctor is at his wits’ end, as I doubt not he oft shall be, contrive some means whereby he may send his patient on to me for a second opinion, and I will cast a figure for them gladly.</p>
+  <div class="sig">Jo. Smith, Practitioner in Physick &amp; Astrologie</div>
+</div>
+
+<div class="instructions">
+  <h2>Instructions for the Apothecary Shop</h2>
+  <p class="charge">You compound Dr. Mussey himself, from the starter kit and the labours of the other three groups.</p>
+
+  <dl class="particulars">
+    <dt>Your charge</dt><dd>To turn the starter kit into a doctor that runs upon our own machines and draws upon the other groups’ work.</dd>
+    <dt>Fit for</dt><dd>Any who are at ease writing in the Python tongue. No former acquaintance with speaking engines <span class="gloss">(chatbots)</span> is needed.</dd>
+  </dl>
+
+  <h3>The Articles of the Society, binding upon every member</h3>
+  <ol>
+    <li>The doctors do not leave this Society for the present. Carry no links abroad, and make no public exhibition of them.</li>
+    <li>Never confide your own true symptoms or the particulars of your own health to the doctors, not even in jest.</li>
+    <li>You may freely try how the doctors treat patients of every station and origin. But the making of new curated patients who are Indigenous, enslaved, or in service must wait until the Society has taken counsel with its advisors.</li>
+    <li>The holdout folder is sealed, and never goes into a Claude Project. It is kept back so that the doctor may one day be examined upon evidence he has never seen.</li>
+  </ol>
+
+  <h3>Of your first steps</h3>
+  <ul>
+    <li>Fetch the code and papers from the Society’s Common Ledger <span class="gloss">(the Quackbot Github)</span>: press the green <b>Code</b> button, then <b>Download ZIP</b>.</li>
+    <li>Group leaders: a letter has been sent you <span class="gloss">(by email)</span> granting you leave to write in the Ledger. Once it is accepted you may amend files directly upon Github, but amend only those you have been instructed to.</li>
+    <li>Consult the Strong-Room <span class="gloss">(the Quackbot Corpus, on Dropbox)</span>. Do not carry off the whole of it, for it is very great; take away only such documents as you need.</li>
+    <li>Read your instructions with care, and seek out the Head Quack if you require more.</li>
+  </ul>
+
+  <h3>What you shall want at hand</h3>
+  <ul>
+    <li>The Society’s Common Ledger <span class="gloss">(the project Github repository)</span>, copied onto the head apothecary’s own machine <span class="gloss">(cloned on the lead’s laptop)</span>, together with:
+      <ul>
+        <li><code>FORMATS.md</code>, which holds one example of every kind of file;</li>
+        <li>a key to the gateway <span class="gloss">(a gateway API key)</span>.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Of the forenoon</h3>
+  <ol>
+    <li>The head apothecary acquaints the journeymen with the repository.</li>
+    <li>Prove that the repository runs.</li>
+    <li>Take in one real file from each of the other groups. Where its form does not agree with your code, mend your code and not their file, and amend <code>FORMATS.md</code> to match.</li>
+  </ol>
+
+  <h3>Of the afternoon</h3>
+  <ol>
+    <li>Take the context packs sent from the Archive into the doctors’ instructions.</li>
+    <li>Take the patients from the Green Room into the doctors’ context.</li>
+    <li>Fit a switch that runs the doctors with and without the Archive’s knowledge.</li>
+    <li>Save the transcripts of consultations to the <code>runs/</code> folder.</li>
+    <li>If the hours allow: a scanner for anachronisms, which flags modern words in the doctor’s replies; and a plain web page, so that those who do not write code may consult the doctor upon our own machine.</li>
+  </ol>
+  <div class="due"><b>To be delivered by the close of the afternoon:</b> everything taken in. Then hold the preparation still <span class="gloss">(freeze the build)</span> while Stump the Doctor is played upon it.</div>
+  <div class="due"><b>The Return Visit</b> is held upon your preparation, with the doctor’s learning switched on.</div>
+
+  <h3>The object of the day</h3>
+  <p>That the patients of the Return Visit meet a physician visibly better informed than before, and that you can show the Society the same patient consulting him with and without the groups’ knowledge.</p>
+
+  <h3>Hereafter</h3>
+  <ul>
+    <li>An engine for running the evaluation.</li>
+    <li>A means of handing a patient on to the Boston quack for a second opinion.</li>
+  </ul>
+</div>
+
+<footer>Quackbot Hackathon · Dartmouth Libraries · 9 December 2026. The doctors are historical characters for education and entertainment; nothing they say is medical advice.</footer>
+</div></body></html>
