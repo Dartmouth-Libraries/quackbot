@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Chatbot Knowledge Lives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm explainer for historians, with working demos
+   IDEA an engraved plate from an 1820s medical textbook: numbered figures, fine rules, two inks
+   PICTURE the mechanism: patient, prompt sheet, model, outside index; buttons light each approach's path
+   COLOUR white plate, ink black, carmine for our context packs, prussian blue for retrieval
+   TYPE Libre Bodoni (Didone, the type of 1820s printing) + Source Serif 4, Source Sans 3 for labels
+   LAYOUT title across the top, plate full width beneath; then figures with text beside them; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e6e1);--soft:light-dark(#5a5f6b,#a3a8b3);--rule:light-dark(#d9dbe0,#2a2f39);--panel:light-dark(#f6f6f4,#171b22);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#6db3f2);--carS:color-mix(in srgb,var(--car) 12%,var(--bg));--pruS:color-mix(in srgb,var(--pru) 12%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Bodoni",Didot,"Bodoni 72",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:.5em}
+h3{font-size:21px;margin:1.2em 0 .3em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--pru)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;max-width:62ch;margin-top:.7em}
+.sans{font-family:"Source Sans 3",system-ui,sans-serif}
+nav.scroll{display:flex;gap:6px 20px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:10px max(5vw,16px);font:15px "Source Sans 3",system-ui,sans-serif;background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--car)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.plate{border:1px solid var(--rule);background:var(--bg);margin-top:28px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-bottom:1px solid var(--rule)}
+button{font:600 15px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:3px}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.diag{overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:760px;height:auto;font-family:"Source Sans 3",system-ui,sans-serif}
+.diag svg text{fill:currentColor;font-size:14px}
+.diag .dim{opacity:.13;transition:opacity .35s}
+.diag [data-m]{transition:opacity .35s}
+@media(prefers-reduced-motion:reduce){.diag [data-m]{transition:none}}
+.cap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:16px 18px;border-top:1px solid var(--rule);font-size:16px}
+.cap h3{margin:0 0 .3em;font-size:22px}
+.cap b{font:600 13px "Source Sans 3",system-ui,sans-serif;display:block;color:var(--soft);margin-bottom:2px}
+.cap p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.era{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--rule);padding:16px 0}
+.era h3{grid-column:1/-1;margin:0 0 6px}
+.yr{font:600 16px "Source Sans 3",system-ui,sans-serif;color:var(--car);white-space:nowrap;padding-top:2px}
+.era p{margin:0 0 10px}
+.tag{font:600 13px "Source Sans 3",system-ui,sans-serif;padding:1px 7px;border-radius:2px;white-space:nowrap}
+.tw{background:var(--panel)}.tc{background:var(--carS);color:var(--car)}.tr{background:var(--pruS);color:var(--pru)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{border:1px solid var(--rule);padding:14px;background:var(--panel)}
+.col h3{margin:0 0 4px;font-size:19px}
+.col .how{font:14px/1.4 "Source Sans 3",system-ui,sans-serif;color:var(--soft);margin-bottom:10px}
+.hit{padding:8px 0;border-top:1px solid var(--rule);font:15px/1.4 "Source Sans 3",system-ui,sans-serif}
+.hit .bar{height:6px;background:var(--rule);margin:4px 0}
+.hit .bar i{display:block;height:100%;background:var(--pru)}
+.hit small{color:var(--soft);font-size:13px}
+.miss{color:var(--car);font:600 15px "Source Sans 3",system-ui,sans-serif;padding:8px 0;border-top:1px solid var(--rule)}
+.corpus{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:18px}
+.psg{font-size:15px;line-height:1.45;border-left:3px solid var(--rule);padding:4px 0 4px 12px}
+.psg b{font:600 14px "Source Sans 3",system-ui,sans-serif;display:block}
+.psg mark{background:var(--pruS);color:var(--pru);padding:0 2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:15px/1.4 "Source Sans 3",system-ui,sans-serif}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--rule)}
+th{font-weight:600;color:var(--soft);border-top:0}
+td:first-child{font-weight:600;width:11em}
+tr.ours td{background:var(--carS)}
+tr.ours td:first-child{color:var(--car);padding-left:8px}
+.calc{border:1px solid var(--rule);padding:18px;background:var(--panel)}
+.calc label{font:600 15px "Source Sans 3",system-ui,sans-serif;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--car)}
+.big{font:600 clamp(30px,4vw,42px)/1 "Libre Bodoni",Georgia,serif;margin:6px 0}
+.win{height:22px;background:var(--bg);border:1px solid var(--rule);margin:10px 0 4px;position:relative}
+.win i{position:absolute;inset:0 auto 0 0;background:var(--car)}
+.note{font:14px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--soft)}
+ol.tips{padding-left:1.3em;max-width:70ch}
+ol.tips li{margin-bottom:.7em}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:4px 32px;margin:0}
+dl div{border-top:1px solid var(--rule);padding:10px 0}
+dt{font-weight:600;font-family:"Source Sans 3",system-ui,sans-serif}
+dd{margin:2px 0 0;font-size:16px}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:900px){.cap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cap>div:first-child{grid-column:1/-1}.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.cap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.era{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:600}.stack td:first-child::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<h1>Where a chatbot's knowledge lives</h1>
+<p class="lede">A language model can only know things in three ways: it learned them in training, they are written into the conversation in front of it, or it goes and looks them up. A <b>context pack</b>, which the Archivists are writing for Dr. Quackbot, is the second way: a short, curated document placed in the doctor's instructions on every turn. This page shows where that choice sits among the others, and how the field arrived at them.</p>
+
+<div class="plate" id="plate">
+<div class="modes" role="group" aria-label="Choose an approach">
+<button data-mode="pre">Training only</button>
+<button data-mode="ft">Fine-tuning</button>
+<button data-mode="pack" aria-pressed="true">Context packs (ours)</button>
+<button data-mode="rag">RAG</button>
+<button data-mode="agent">Agentic search</button>
+</div>
+<div class="diag">
+<svg viewBox="0 0 960 450" role="img" aria-label="Diagram: a patient's message goes into the prompt, the prompt goes into the model, and the model writes a reply. Knowledge can come from the model's training, from documents written into the prompt, or from an outside index searched at question time.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--pru)"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--car)"/></marker>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="currentColor" stroke-opacity=".18"/></pattern>
+</defs>
+
+<!-- patient -->
+<g data-m="all">
+<path d="M30 175h160v86H78l-22 22v-22H30z" fill="var(--panel)" stroke="currentColor"/>
+<text x="42" y="200" font-weight="600">The patient</text>
+<text x="42" y="222" style="font-size:13px">"My arm is hot and</text>
+<text x="42" y="240" style="font-size:13px">swollen where I cut it."</text>
+</g>
+<path data-m="all" d="M192 218H246" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- prompt sheet -->
+<g data-m="all">
+<rect x="252" y="112" width="214" height="300" fill="var(--bg)" stroke="currentColor"/>
+<path d="M440 112h26v26" fill="none" stroke="currentColor"/>
+<text x="266" y="140" font-weight="600">The prompt</text>
+<text x="266" y="158" style="font-size:12px" fill-opacity=".7">everything the model reads, each turn</text>
+<rect x="266" y="172" width="186" height="34" fill="var(--panel)"/><text x="276" y="194">Persona</text>
+<rect x="266" y="212" width="186" height="34" fill="var(--panel)"/><text x="276" y="234">Scene</text>
+</g>
+<g data-m="pack"><rect x="266" y="252" width="186" height="46" fill="var(--carS)" stroke="var(--car)"/><text x="276" y="272" style="fill:var(--car)" font-weight="600">Context packs</text><text x="276" y="290" style="font-size:12px;fill:var(--car)">written by people, always in</text></g>
+<g data-m="rag agent"><rect x="266" y="304" width="186" height="46" fill="var(--pruS)" stroke="var(--pru)"/><text x="276" y="324" style="fill:var(--pru)" font-weight="600">Retrieved passages</text><text x="276" y="342" style="font-size:12px;fill:var(--pru)">found by search, this turn only</text></g>
+<g data-m="all"><rect x="266" y="356" width="186" height="42" fill="var(--panel)"/><text x="276" y="382">Conversation so far</text></g>
+<path data-m="all" d="M468 262H560" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<text data-m="all" x="476" y="252" style="font-size:12px">sent whole</text>
+
+<!-- model -->
+<g data-m="all">
+<rect x="566" y="168" width="176" height="190" rx="10" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="580" y="208" width="148" height="78" fill="url(#grid)" stroke="currentColor" stroke-opacity=".4"/>
+<text x="580" y="196" font-weight="600">The model</text>
+<text x="580" y="306" style="font-size:12px">weights: billions of numbers</text>
+<text x="580" y="322" style="font-size:12px">set during training</text>
+</g>
+<g data-m="ft"><rect x="580" y="208" width="148" height="22" fill="var(--carS)" stroke="var(--car)"/><text x="588" y="224" style="font-size:12px;fill:var(--car)" font-weight="600">adjusted on our notes</text></g>
+<path data-m="all" d="M744 262H800" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<g data-m="all"><rect x="806" y="226" width="134" height="72" fill="var(--bg)" stroke="currentColor"/><text x="818" y="254" font-weight="600">The reply</text><text x="818" y="276" style="font-size:13px">"Inflammation ends</text><text x="818" y="292" style="font-size:13px">in one of five ways…"</text></g>
+
+<!-- training data -->
+<g data-m="all"><rect x="566" y="398" width="176" height="40" fill="var(--panel)" stroke="currentColor" stroke-dasharray="4 3"/><text x="578" y="423" style="font-size:13px">Training text: books, web</text></g>
+<path data-m="all" d="M654 396V362" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<text data-m="all" x="662" y="384" style="font-size:12px">months earlier</text>
+<g data-m="ft"><rect x="786" y="398" width="154" height="40" fill="var(--carS)" stroke="var(--car)"/><text x="796" y="423" style="font-size:13px;fill:var(--car)">Our transcriptions</text></g>
+<path data-m="ft" d="M786 412C760 400 752 360 744 340" fill="none" stroke="var(--car)" stroke-width="1.5" marker-end="url(#ahc)"/>
+
+<!-- outside store -->
+<g data-m="rag agent">
+<rect x="330" y="14" width="300" height="72" fill="var(--pruS)" stroke="var(--pru)"/>
+<g stroke="var(--pru)" fill="var(--bg)"><rect x="342" y="28" width="38" height="24"/><rect x="386" y="28" width="38" height="24"/><rect x="342" y="56" width="38" height="24"/><rect x="386" y="56" width="38" height="24"/></g>
+<g fill="var(--pru)"><rect x="356" y="38" width="10" height="3"/><rect x="400" y="38" width="10" height="3"/><rect x="356" y="66" width="10" height="3"/><rect x="400" y="66" width="10" height="3"/></g>
+<text x="436" y="44" style="fill:var(--pru)" font-weight="600">Searchable index</text>
+<text x="436" y="64" style="font-size:12px;fill:var(--pru)">all passages, cut into chunks</text>
+<text x="436" y="79" style="font-size:12px;fill:var(--pru)">(keyword or vector database)</text>
+</g>
+<path data-m="rag" d="M110 172C110 90 220 50 326 50" fill="none" stroke="var(--pru)" stroke-width="1.5" marker-end="url(#ahp)"/>
+<text data-m="rag" x="92" y="100" style="font-size:12px;fill:var(--pru)">1 search with the</text>
+<text data-m="rag" x="92" y="115" style="font-size:12px;fill:var(--pru)">patient's words</text>
+<path data-m="rag agent" d="M500 88C520 200 500 300 456 326" fill="none" stroke="var(--pru)" stroke-width="1.5" marker-end="url(#ahp)"/>
+<text data-m="rag agent" x="514" y="150" style="font-size:12px;fill:var(--pru)">2 paste top matches</text>
+<path data-m="agent" d="M700 166C700 110 680 60 634 52" fill="none" stroke="var(--pru)" stroke-width="1.5" marker-end="url(#ahp)"/>
+<text data-m="agent" x="706" y="110" style="font-size:12px;fill:var(--pru)">1 model decides what</text>
+<text data-m="agent" x="706" y="125" style="font-size:12px;fill:var(--pru)">to search for, and may repeat</text>
+</svg>
+</div>
+<div class="cap" id="cap" aria-live="polite"></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections" style="margin-top:36px">
+<a href="#history">How we got here</a><a href="#search">Ways to search</a><a href="#store">Storing knowledge</a><a href="#compare">Side by side</a><a href="#quackbot">Why packs, for us</a><a href="#tips">Writing a good pack</a><a href="#terms">Terms</a>
+</nav>
+
+<section class="band" id="history">
+<div class="wrap">
+<h2>How we got here</h2>
+<p>Each era added a new place to keep knowledge without retiring the old ones. Tags show where the knowledge lives: <span class="tag tw">in the model</span> <span class="tag tc">written into the prompt</span> <span class="tag tr">fetched by search</span>.</p>
+
+<div class="era"><h3>Rules written by hand</h3>
+<div class="yr">1966</div><div><p><b>ELIZA.</b> Joseph Weizenbaum's chatbot at MIT. Its most famous script, DOCTOR, played a psychotherapist by matching keywords and turning the patient's words back as questions. It knew nothing; every reply was a hand-written pattern. <span class="tag tc">rules</span></p></div>
+<div class="yr">1970s</div><div><p><b>Expert systems.</b> Stanford's MYCIN recommended treatment for blood infections from several hundred if-then rules written with physicians. Knowledge was explicit and traceable, but every rule had to be written and maintained by hand, and the system broke on anything its rules didn't cover.</p></div>
+</div>
+
+<div class="era"><h3>Searching by words</h3>
+<div class="yr">1970s–90s</div><div><p><b>Keyword search.</b> Libraries and then web search engines built an <i>inverted index</i>, the back-of-the-book index done by computer: every word, and the documents it appears in. Scoring methods (TF-IDF in 1972, BM25 in the 1990s) rank documents that share rare words with the query. Still the backbone of most search today. <span class="tag tr">search</span></p></div>
+<div class="yr">2011</div><div><p><b>IBM Watson wins <i>Jeopardy!</i></b> by searching a large store of text and ranking candidate answers: an early, very expensive version of "retrieve, then answer".</p></div>
+</div>
+
+<div class="era"><h3>Meaning as numbers</h3>
+<div class="yr">2013</div><div><p><b>Word embeddings</b> (word2vec). Each word becomes a list of a few hundred numbers, placed so that words used in similar ways sit close together. <i>Ague</i> lands near <i>fever</i> without anyone writing that rule.</p></div>
+<div class="yr">2017–20</div><div><p><b>Transformers, then dense retrieval.</b> The transformer design (2017) and models like BERT (2018) embed whole passages, not just words. By 2020, "dense passage retrieval" found answers by meaning rather than shared words. Meta's FAISS library (2017) made searching millions of these number-lists fast. <span class="tag tr">semantic search</span></p></div>
+</div>
+
+<div class="era"><h3>Knowledge baked into the model</h3>
+<div class="yr">2018–20</div><div><p><b>Large pretrained models</b> (GPT-2, GPT-3). Trained on enormous amounts of text, they absorb facts as a side effect. But that knowledge is frozen at a cutoff date, can't be traced to a source, and blurs into confident invention ("hallucination") at the edges. <span class="tag tw">weights</span></p></div>
+<div class="yr">2020</div><div><p><b>Retrieval-augmented generation (RAG)</b> is named in a paper by Lewis and colleagues at Facebook AI: search a document collection first, then hand the model what you found. The idea: keep facts outside the model, where they can be updated and cited. <span class="tag tr">RAG</span></p></div>
+<div class="yr">2022</div><div><p><b>ChatGPT</b> arrives, built by <i>fine-tuning</i> a pretrained model on conversations and human ratings. Fine-tuning reliably changes a model's manner; it is much less reliable at adding facts it can recall and cite. <span class="tag tw">fine-tuning</span></p></div>
+</div>
+
+<div class="era"><h3>The retrieval boom</h3>
+<div class="yr">2023</div><div><p>Companies rush to "chat with your documents". Toolkits (LangChain, LlamaIndex) and <b>vector databases</b> (Pinecone, Chroma, Weaviate, and pgvector added to the ordinary Postgres database) become standard parts. Most early chatbots had small prompts, a few thousand words, so search was the only way to bring in a large collection.</p></div>
+<div class="yr">2023</div><div><p><b>Custom assistants with uploaded files</b> (OpenAI's GPTs, later Claude Projects) let anyone attach a "knowledge" folder. Behind the scenes these use either retrieval or plain prompt-stuffing, depending on size. <span class="tag tc">instructions</span> <span class="tag tr">retrieval</span></p></div>
+</div>
+
+<div class="era"><h3>Long context: just put it in</h3>
+<div class="yr">2023–24</div><div><p><b>Prompts grow from thousands of words to hundreds of thousands.</b> Anthropic offered a 100,000-token window in 2023 and Google a million in 2024. Whole books now fit, so for small collections the simplest approach, putting everything in, often works best. <span class="tag tc">long context</span></p></div>
+<div class="yr">2023</div><div><p><b>"Lost in the middle."</b> Researchers showed models use material at the start and end of a long prompt better than material buried in the middle. More room is not the same as more attention, which is one reason to keep packs short and well-labelled.</p></div>
+<div class="yr">2024</div><div><p><b>Better retrieval, cheaper stuffing.</b> <i>Hybrid search</i> combines keywords and meaning; <i>reranking</i> re-checks the top results with a stronger model; Anthropic's <i>contextual retrieval</i> adds a sentence of context to each chunk before indexing; Microsoft's <i>GraphRAG</i> builds a web of entities and relations. Meanwhile <i>prompt caching</i> makes re-sending the same long instructions on every turn much cheaper.</p></div>
+</div>
+
+<div class="era"><h3>Agents and context engineering</h3>
+<div class="yr">2024–25</div><div><p><b>The model runs its own searches.</b> Instead of one search before answering, the model is given tools (search, read a file, open a web page) and decides what to look for, reads, and searches again. The Model Context Protocol (2024) standardised how tools plug in. Coding assistants found that letting the model search files directly often beat a pre-built vector index. <span class="tag tr">agentic search</span></p></div>
+<div class="yr">2025</div><div><p><b>"Context engineering"</b> becomes the name for the whole craft: deciding what goes into the model's limited attention, in what order, and when. Packaged instructions that load only when relevant (Anthropic's Agent Skills, for example) are hand-curated context with a lookup step in front, close cousins of our context packs. <span class="tag tc">curated</span> <span class="tag tr">loaded on demand</span></p></div>
+</div>
+<p class="note">Dates are when an approach became widely known; most had research precursors.</p>
+</div>
+</section>
+
+<section class="band" id="search" style="background:var(--panel)">
+<div class="wrap">
+<h2>Three ways to search the same notebooks</h2>
+<div class="two">
+<div>
+<p><b>Keyword search</b> finds passages that share words with the question. It is exact, fast and explainable, but blind to synonyms and spelling: a patient's "dyspepsia" misses the notebook's "Dispepsia".</p>
+<p><b>Semantic search</b> turns the question and every passage into <i>embeddings</i>, lists of numbers that capture meaning, and returns the nearest. It finds "a cold fit every other afternoon" under intermittent fever, but can be vague about exact names and rare terms.</p>
+</div>
+<div>
+<p><b>Hybrid search</b> runs both and merges the two ranked lists. A common merge, <i>reciprocal rank fusion</i>, rewards passages that rank well in either list. Most serious retrieval systems today are hybrid.</p>
+<p>Pick a patient's question and watch each method rank six passages from the notebooks.</p>
+</div>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Choose a question"></div>
+<div class="res" id="res"></div>
+<p class="note" style="margin-top:12px">Keyword scores are computed live on this page. Semantic scores are set by hand to show typical behaviour; a real system computes them with an embedding model. Passages are short, lightly condensed excerpts from the AI transcriptions, not yet checked against the page images.</p>
+<div class="corpus" id="corpus"></div>
+</div>
+</section>
+
+<section class="band" id="store">
+<div class="wrap two">
+<div>
+<h2>Storing knowledge for search</h2>
+<p>A retrieval system prepares its collection once, before any patient arrives:</p>
+<ol class="tips">
+<li><b>Chunk.</b> Cut each document into pieces of a few hundred words. Too small and a remedy is cut off from its disease; too large and the useful sentence is diluted. A notebook page or one passage file is a natural chunk.</li>
+<li><b>Label.</b> Keep the manuscript, folio, lecturer and date with every chunk (<i>metadata</i>), so an answer can cite its page and searches can be filtered, for example to lectures before 1823.</li>
+<li><b>Index.</b> For keyword search, build an inverted index. For semantic search, run every chunk through an embedding model and store the number-lists in a <i>vector database</i>, which is built to find the nearest lists quickly.</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:0">Where the data can sit</h3>
+<table class="stack">
+<thead><tr><th>Store</th><th>What it is</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>Plain files</td><td>Markdown or YAML in a folder, as in our repository</td><td>Small collections loaded whole, or searched by an agent</td></tr>
+<tr><td>Search index</td><td>Inverted index: word to documents (Elasticsearch, SQLite full-text)</td><td>Keyword and BM25 search</td></tr>
+<tr><td>Vector database</td><td>Embeddings with metadata (FAISS, Chroma, pgvector, Pinecone)</td><td>Semantic and hybrid search</td></tr>
+<tr><td>Knowledge graph</td><td>Things and their relations: disease, remedy, lecturer, "treats", "disputes"</td><td>Questions that connect facts across documents</td></tr>
+<tr><td>Model weights</td><td>Knowledge absorbed during training or fine-tuning</td><td>General knowledge and style; can't cite</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+
+<section class="band" id="compare" style="background:var(--panel)">
+<div class="wrap">
+<h2>The approaches side by side</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Approach</th><th>Where knowledge lives</th><th>Updating it</th><th>Cites the folio?</th><th>Typical failure</th><th>Good fit when</th></tr></thead>
+<tbody>
+<tr><td>Training only</td><td>Model weights</td><td>Wait for a new model</td><td>No</td><td>Confident invention; modern medicine leaking in</td><td>General knowledge is enough</td></tr>
+<tr><td>Fine-tuning</td><td>Adjusted weights</td><td>Retrain, hours to days</td><td>No</td><td>Learns the voice, garbles the facts</td><td>You want a consistent style or format</td></tr>
+<tr class="ours"><td>Context packs</td><td>Curated text, always in the prompt</td><td>Edit a file</td><td>Yes, if the pack does</td><td>Collection outgrows the prompt; cost per turn</td><td>Small, carefully checked knowledge</td></tr>
+<tr><td>Long-context stuffing</td><td>Raw documents in the prompt</td><td>Swap the files</td><td>Sometimes</td><td>Lost in the middle; uncorrected errors come along</td><td>Up to a few hundred pages, no time to curate</td></tr>
+<tr><td>RAG</td><td>Index outside the model</td><td>Re-index the changed files</td><td>Yes, with metadata</td><td>Search misses the right passage, answer fails quietly</td><td>Large collections that change</td></tr>
+<tr><td>Agentic search</td><td>Files or index, explored by the model</td><td>Edit the files</td><td>Yes</td><td>Slower and costlier; may stop searching too soon</td><td>Questions that need several lookups</td></tr>
+</tbody></table>
+</div>
+<p style="margin-top:16px">These combine. Dr. Quackbot already uses three at once: training gives him English and general 19th-century knowledge, the persona gives his manner, and the packs give his lecturers' teaching.</p>
+</div>
+</section>
+
+<section class="band" id="quackbot">
+<div class="wrap two">
+<div>
+<h2>Why packs, for Dr. Quackbot</h2>
+<p>Our program puts persona, scene, every context pack (labelled with its file name) and the patient into the prompt, in that order, and sends it all on every turn. Nothing is searched. For this project that is the right first choice:</p>
+<p><b>The collection is small.</b> A few dozen diseases fit comfortably inside a modern model's prompt, so there is nothing to search.</p>
+<p><b>The sources are hard to search.</b> AI transcriptions of 1820s handwriting carry period spelling ("inflamation", "Hooping Cough") and misreadings. Searching raw pages would bring those errors straight to the doctor; a pack is checked against the page images first.</p>
+<p><b>Judgment is the point.</b> Deciding what the lecturers agreed on, where they disagreed, and which notebook is later is historians' work that no search step does.</p>
+<p><b>It is testable.</b> One switch (<code>--no-knowledge</code>) shows the doctor with and without the packs, and the held-out passages test whether he uses them, the same way retrieval systems are evaluated.</p>
+</div>
+<div class="calc">
+<h3 style="margin-top:0">When would we outgrow it?</h3>
+<label for="np">Context packs loaded: <span id="npv">20</span></label>
+<input type="range" id="np" min="1" max="120" value="20">
+<div class="big" id="tok">30,000 tokens</div>
+<div class="win" aria-hidden="true"><i id="winbar"></i></div>
+<div class="note" id="winnote"></div>
+<p class="note" style="margin-top:12px">Assumes about 1,500 tokens per pack (the template's 800–1,100 words; period spelling adds tokens) and a 200,000-token prompt. Persona and scene are left out. The program prints the real count when it builds a prompt.</p>
+<p style="font-size:16px;margin-top:12px">Well before the prompt is full, cost and attention become the limits: every pack is re-sent with every patient message. The next steps would be to load only the packs that match the complaint (a lookup in front of curated packs, like Skills), and later to search the passage files themselves, using their folio labels as metadata.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="tips" style="background:var(--panel)">
+<div class="wrap">
+<h2>Writing a pack that works now and later</h2>
+<p>The same habits help the doctor read a pack today and help a search system find it tomorrow.</p>
+<ol class="tips">
+<li><b>Name the disease every way it was named.</b> Put period and modern names near the top: ague, intermittent fever, fever and ague. Patients, the model and keyword search all use different words.</li>
+<li><b>Make each section stand on its own.</b> "Treatments for dyspepsia" reads better than "Treatments" if a search system ever cuts the pack into chunks.</li>
+<li><b>Cite manuscript and folio beside each claim,</b> not only at the top. That is what lets the doctor, and later a retrieval system, point to the page.</li>
+<li><b>Copy doses and remedies exactly.</b> Models smooth and modernize; the pack is where the period wording is kept.</li>
+<li><b>Keep to the template's length.</b> Every word is read on every turn, and short, well-labelled packs avoid being lost in the middle of a long prompt.</li>
+<li><b>Say where the sources disagree, with dates.</b> A search returns whichever passage scores highest; only a pack can tell the doctor that Smith and Oliver differ.</li>
+<li><b>Flag what you couldn't read.</b> An honest "[illegible]" is better than a guess the doctor will repeat with confidence.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="terms">
+<div class="wrap">
+<h2>Terms</h2>
+<dl>
+<div><dt>Token</dt><dd>The unit a model reads: a word or part of a word. About 4 characters of English.</dd></div>
+<div><dt>Context window</dt><dd>The most text a model can read at once: instructions, documents and conversation together.</dd></div>
+<div><dt>System prompt</dt><dd>Instructions placed before the conversation. Our persona, scene and packs go here.</dd></div>
+<div><dt>Context pack</dt><dd>A curated, cited summary of one topic, written to be placed in the prompt.</dd></div>
+<div><dt>Weights</dt><dd>The numbers inside a model, set by training, that hold what it learned.</dd></div>
+<div><dt>Fine-tuning</dt><dd>Further training of an existing model on your own examples.</dd></div>
+<div><dt>Embedding</dt><dd>A list of numbers representing a text's meaning; similar meanings have nearby lists.</dd></div>
+<div><dt>Vector database</dt><dd>A store built to find the embeddings nearest a query's embedding.</dd></div>
+<div><dt>RAG</dt><dd>Retrieval-augmented generation: search first, then give the model what was found.</dd></div>
+<div><dt>Chunk</dt><dd>One piece of a document, cut to a size that can be searched and pasted.</dd></div>
+<div><dt>Reranking</dt><dd>A second, more careful scoring of the top search results.</dd></div>
+<div><dt>Hallucination</dt><dd>Fluent, confident output that isn't supported by any source.</dd></div>
+</dl>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<h3 style="margin-top:0">Further reading</h3>
+<p class="sans" style="font-size:15px;max-width:none">
+<a href="https://arxiv.org/abs/2005.11401">Lewis et al., Retrieval-Augmented Generation (2020)</a> ·
+<a href="https://arxiv.org/abs/2004.04906">Karpukhin et al., Dense Passage Retrieval (2020)</a> ·
+<a href="https://arxiv.org/abs/2307.03172">Liu et al., Lost in the Middle (2023)</a> ·
+<a href="https://arxiv.org/abs/2404.16130">Edge et al., GraphRAG (2024)</a> ·
+<a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, Contextual Retrieval (2024)</a></p>
+<p class="note">Prepared for the Dr. Quackbot hackathon, TAWAI working group, Dartmouth Libraries. For the working group only.</p>
+</div>
+</footer>
+
+<script>
+{
+const MODES={
+pre:{t:"Training only",how:"The model answers from what it absorbed in training: books and web text, gathered months before.",good:"Fluent period-sounding English and general knowledge, at no extra effort.",weak:"Can't cite a folio, blends 1820 with later medicine, and invents details it doesn't know."},
+ft:{t:"Fine-tuning",how:"Train the model further on our transcriptions so the knowledge sits in its weights.",good:"A consistent voice and format without long instructions.",weak:"Needs far more text than we have, can't cite, and must be redone whenever a passage is corrected."},
+pack:{t:"Context packs (ours)",how:"People write a short, checked summary per disease. Every pack goes into the prompt on every turn.",good:"Small collections, careful sources, citations, and judgment about disagreement. Edit a file and it's live.",weak:"Every pack is re-read each turn, so cost grows with the collection; eventually it won't fit."},
+rag:{t:"RAG",how:"Before answering, search an index with the patient's words and paste the best few passages into the prompt.",good:"Large or changing collections. Only what's relevant is sent, with its folio.",weak:"If the search misses (spelling, synonyms), the doctor never sees the passage and doesn't know he missed it."},
+agent:{t:"Agentic search",how:"The model is given a search tool and decides what to look up, reads the results, and searches again if needed.",good:"Questions that need several lookups or a rephrased search.",weak:"Slower and costlier per answer, and harder to predict."}
+};
+const cap=document.getElementById('cap');
+const els=[...document.querySelectorAll('.diag [data-m]')];
+const setMode=m=>{
+for(const e of els){const on=e.dataset.m==='all'||e.dataset.m.split(' ').includes(m);e.classList.toggle('dim',!on)}
+for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===m);
+const d=MODES[m];
+cap.innerHTML=`<div><h3>${d.t}</h3><p>${d.how}</p></div><div><b>Good for</b><p>${d.good}</p></div><div><b>Weak at</b><p>${d.weak}</p></div>`;
+};
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>setMode(b.dataset.mode));
+setMode('pack');
+
+const P=[
+{id:'fev',name:'Fever',cite:'Smith, 1812–13, notes by Goodwin, f. 9r, condensed',text:'Fever appears to be a disease originating in the Vascular System; the extremeties of the Arteries & Veins are the parts first affected. Intermittent fever from Marsh Miasmata.'},
+{id:'dys',name:'Indigestion',cite:'MS 1444-01-02, f. 2r',text:'Indigestion. Dispepsia. Symptoms. Appetite variable; flatulency; distention; acid eructations; colic pains; mind depressed; headach.'},
+{id:'cho',name:'Cholera',cite:'MS 1444-01-02, f. 5r',text:'Cholera. Pain and severe tension in the region of the epigastrium, followed by violent colic pains about the umbilicus; violent vomiting and purging, with severe tormina and cramps.'},
+{id:'hoo',name:'Hooping cough',cite:'MS 1444-01-02, f. 6r',text:'Hooping Cough. Seems to be both imflamatory and spasmodic. Bleeding and emetics. Cathartics. Blisters. Prussic acid 1 drop. Assafoctida; oil of amber.'},
+{id:'jau',name:'Jaundice',cite:'MS 1444-01-02, f. 6r',text:'Jaundice. From Biliary concretions. Opium to ease pain. Bleeding, warm bath. In obstinate cases mercury.'},
+{id:'inf',name:'Inflammation',cite:'MS 1259, f. 7r',text:'Inflamation terminates in one of the following ways, viz. resolution, adhesion, effusion, suppuration, or gangrene.'}
+];
+const Q=[
+{q:'I shake with a cold fit every other afternoon',sem:{fev:.81,cho:.34,inf:.29,hoo:.22,dys:.2,jau:.18},n:'No shared words, so keyword search finds nothing. Meaning-based search connects a cold fit to intermittent fever.'},
+{q:'Dyspepsia',sem:{dys:.77,cho:.41,jau:.3,fev:.18,inf:.16,hoo:.12},n:'The notebook spells it "Dispepsia", so keyword search misses. Embedding models usually tolerate spelling variants, but not always with old spellings.'},
+{q:'violent vomiting and purging',sem:{cho:.83,dys:.47,jau:.31,fev:.26,hoo:.2,inf:.15},n:'Both methods agree when the patient uses the notebook\'s own words.'},
+{q:'Will my swollen arm turn to gangrene?',sem:{inf:.72,fev:.33,cho:.21,jau:.17,hoo:.15,dys:.12},n:'One rare shared word, gangrene, is enough for keyword search; semantic search agrees.'},
+{q:'How much prussic acid to give?',sem:{cho:.46,hoo:.44,jau:.4,dys:.25,inf:.2,fev:.18},n:'Here keyword search wins: the exact remedy name points straight to hooping cough, while meaning-based scores are close together. Hybrid search keeps the right answer on top.'}
+];
+const STOP=new Set('i a an the with and to my will of in for how much to give is it at on every other'.split(' '));
+const words=s=>s.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>w.replace(/s$/,''));
+const pw=Object.fromEntries(P.map(p=>[p.id,new Set(words(p.text))]));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=document.getElementById('chips'),res=document.getElementById('res'),corpus=document.getElementById('corpus');
+chips.innerHTML=Q.map((x,i)=>`<button data-q="${i}">${esc(x.q)}</button>`).join('');
+const list=(rows,fmt)=>rows.length?rows.map(fmt).join(''):'<div class="miss">No passage found</div>';
+const run=i=>{
+const x=Q[i],qw=words(x.q);
+for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.q==i);
+const kw=P.map(p=>({id:p.id,hits:qw.filter(w=>pw[p.id].has(w))})).filter(r=>r.hits.length).sort((a,b)=>b.hits.length-a.hits.length);
+const sem=Object.entries(x.sem).map(([id,s])=>({id,s})).sort((a,b)=>b.s-a.s);
+const rrf={};kw.forEach((r,k)=>rrf[r.id]=(rrf[r.id]||0)+1/(60+k+1));sem.forEach((r,k)=>rrf[r.id]=(rrf[r.id]||0)+1/(60+k+1));
+const hy=Object.entries(rrf).map(([id,s])=>({id,s})).sort((a,b)=>b.s-a.s);
+const hmax=hy[0].s,kmax=qw.length||1;
+const hit=(id,pct,extra)=>`<div class="hit">${esc(byId[id].name)} <small>${esc(byId[id].cite)}</small><div class="bar"><i style="width:${Math.round(pct)}%"></i></div><small>${extra}</small></div>`;
+res.innerHTML=
+`<div class="col"><h3>Keyword</h3><div class="how">Shared words, after dropping common ones</div>${list(kw.slice(0,3),r=>hit(r.id,100*r.hits.length/kmax,'matched: '+esc(r.hits.join(', '))))}</div>`+
+`<div class="col"><h3>Semantic</h3><div class="how">Closeness of meaning (illustrative)</div>${list(sem.slice(0,3),r=>hit(r.id,100*r.s,'similarity '+r.s.toFixed(2)))}</div>`+
+`<div class="col"><h3>Hybrid</h3><div class="how">Both lists merged by rank</div>${list(hy.slice(0,3),r=>hit(r.id,100*r.s/hmax,kw.some(k=>k.id===r.id)?'found by both':'found by meaning only'))}<p class="note" style="margin:10px 0 0">${esc(x.n)}</p></div>`;
+corpus.innerHTML=P.map(p=>{
+const t=esc(p.text).replace(/[A-Za-z]+/g,w=>qw.includes(w.toLowerCase().replace(/s$/,''))?`<mark>${w}</mark>`:w);
+return `<div class="psg"><b>${esc(p.name)} · ${esc(p.cite)}</b>${t}</div>`}).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)run(+b.dataset.q)});
+run(0);
+
+const np=document.getElementById('np'),PER=1500,WIN=200000;
+const calc=()=>{
+const n=+np.value,t=n*PER,pct=Math.min(100,100*t/WIN);
+document.getElementById('npv').textContent=n;
+document.getElementById('tok').textContent=t.toLocaleString('en-US')+' tokens';
+document.getElementById('winbar').style.width=pct+'%';
+document.getElementById('winnote').textContent=t>WIN?`Over a 200,000-token prompt by ${(t-WIN).toLocaleString('en-US')} tokens: time to search instead.`:`${pct.toFixed(0)}% of a 200,000-token prompt, sent with every patient message.`;
+};
+np.addEventListener('input',calc);calc();
+}
+</script>
+</body>
+</html>

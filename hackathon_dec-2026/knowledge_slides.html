@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot Knowledge Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a lightning lesson for historians, projected and clicked through
+   IDEA plates from an 1820s medical textbook: each slide a numbered figure with fine rules, two inks
+   PICTURE per slide: the knowledge diagram, a true-scale timeline, the live search, the prompt-size gauge
+   COLOUR white plate, ink black, carmine for our context packs, prussian blue for retrieval
+   TYPE Libre Bodoni (Didone, 1820s printing) + Source Serif 4, Source Sans 3 for labels and controls
+   LAYOUT one slide per screen, sideways snap; title top left, figure beneath; slides scroll inside on phones */
+html{font-size:clamp(15px,calc(.55vw + .9vh + 4px),26px)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e6e1);--soft:light-dark(#5a5f6b,#a3a8b3);--rule:light-dark(#d9dbe0,#2a2f39);--panel:light-dark(#f6f6f4,#171b22);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#6db3f2);--carS:color-mix(in srgb,var(--car) 12%,var(--bg));--pruS:color-mix(in srgb,var(--pru) 12%,var(--bg))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 "Source Serif 4",Georgia,serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+h1,h2,h3{font-family:"Libre Bodoni",Didot,"Bodoni 72",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:.55em;max-width:30ch}
+h3{font-size:1.15rem;margin:0 0 .3em}
+p{margin:0 0 .8em;max-width:62ch}
+a{color:var(--pru)}
+.sans,.note,button,table,label{font-family:"Source Sans 3",system-ui,sans-serif}
+.note{font-size:.8rem;line-height:1.4;color:var(--soft)}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:clamp(18px,4vh,52px) max(5vw,16px) clamp(14px,3vh,32px);display:flex}
+.in{margin:auto;width:100%;max-width:1320px}
+.fig-n{font:600 .8rem "Source Sans 3",system-ui,sans-serif;color:var(--car);margin-bottom:.4em}
+.bar{display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px);border-top:1px solid var(--rule);background:var(--bg)}
+.bar .count{font:600 15px "Source Sans 3",system-ui,sans-serif;white-space:nowrap;min-width:4.5em;text-align:center}
+.prog{flex:1;height:3px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--car);transition:width .3s}
+button{font:600 .85rem "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:3px}
+.bar button{font-size:15px}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.card{border-top:2px solid var(--ink);padding-top:.7em}
+.card p{font-size:.95rem}
+.tag{font:600 .72rem "Source Sans 3",system-ui,sans-serif;padding:1px 7px;border-radius:2px;white-space:nowrap}
+.tw{background:var(--panel)}.tc{background:var(--carS);color:var(--car)}.tr{background:var(--pruS);color:var(--pru)}
+/* title slide */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.cover .lede{font-size:1.15rem;margin-top:.8em}
+.cover svg{width:100%;height:auto;max-height:62vh;font-family:"Source Sans 3",system-ui,sans-serif}
+.cover svg text{fill:currentColor;font-size:15px}
+/* diagram */
+.plate{border:1px solid var(--rule)}
+.plate .row{padding:10px;border-bottom:1px solid var(--rule)}
+.diag{overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:700px;height:auto;max-height:50vh;font-family:"Source Sans 3",system-ui,sans-serif}
+.diag svg text{fill:currentColor;font-size:14px}
+.diag [data-m]{transition:opacity .35s}
+.diag .dim{opacity:.13}
+.cap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px;padding:12px 16px;border-top:1px solid var(--rule);font-size:.9rem}
+.cap h3{font-size:1.1rem}
+.cap b{font:600 .75rem "Source Sans 3",system-ui,sans-serif;display:block;color:var(--soft)}
+.cap p{margin:0}
+/* timeline */
+.axis{position:relative;height:9.5em;margin:.6em 0 0;border-bottom:1px solid var(--ink)}
+.axis .dot{position:absolute;width:.8em;height:.8em;border-radius:50%;background:var(--rule);transform:translateX(-50%);transition:background .3s,transform .3s}
+.axis .dot.on{background:var(--car);transform:translateX(-50%) scale(1.25)}
+.ticks{position:relative;height:1.8em;font:600 .75rem "Source Sans 3",system-ui,sans-serif;color:var(--soft)}
+.ticks span{position:absolute;transform:translateX(-50%);top:.35em;white-space:nowrap}
+.ticks span::before{content:"";position:absolute;left:50%;top:-.45em;height:.35em;border-left:1px solid var(--ink)}
+.recent{position:absolute;right:0;top:0;bottom:0;background:var(--carS);border-left:1px dashed var(--car)}
+.recent b{position:absolute;right:.5em;top:.4em;font:600 .75rem "Source Sans 3",system-ui,sans-serif;color:var(--car);white-space:nowrap}
+.eras{margin:1em 0}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:2px 16px}
+.ev .yr{font:600 .9rem "Source Sans 3",system-ui,sans-serif;color:var(--car);white-space:nowrap;padding-top:.1em}
+.ev p{font-size:.92rem;margin:0 0 .55em;max-width:none}
+/* search */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.col{border:1px solid var(--rule);padding:12px;background:var(--panel)}
+.col .how{font:.75rem/1.35 "Source Sans 3",system-ui,sans-serif;color:var(--soft);margin-bottom:6px}
+.hit{padding:6px 0;border-top:1px solid var(--rule);font:.85rem/1.35 "Source Sans 3",system-ui,sans-serif}
+.hit .b{height:5px;background:var(--rule);margin:3px 0}
+.hit .b i{display:block;height:100%;background:var(--pru)}
+.hit small{color:var(--soft);font-size:.72rem}
+.miss{color:var(--car);font:600 .85rem "Source Sans 3",system-ui,sans-serif;padding:6px 0;border-top:1px solid var(--rule)}
+.corpus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin-top:12px}
+.psg{font-size:.75rem;line-height:1.4;border-left:3px solid var(--rule);padding:2px 0 2px 10px}
+.psg b{font:600 .75rem "Source Sans 3",system-ui,sans-serif;display:block}
+.psg mark{background:var(--pruS);color:var(--pru);padding:0 2px}
+/* steps */
+.step svg{width:100%;height:auto;max-height:26vh;display:block;margin-bottom:.6em}
+.step svg text{fill:currentColor;font:13px "Source Sans 3",system-ui,sans-serif}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:.5em .8em .5em 0;border-top:1px solid var(--rule)}
+th{font-weight:600;color:var(--soft);border-top:0}
+td:first-child{font-weight:600}
+tr.ours td{background:var(--carS)}
+tr.ours td:first-child{color:var(--car);padding-left:8px}
+/* calculator */
+.calc{border:1px solid var(--rule);padding:18px;background:var(--panel)}
+.calc label{font-weight:600;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--car)}
+.big{font:600 clamp(2rem,4vw,3rem)/1 "Libre Bodoni",Georgia,serif;margin:.2em 0}
+.win{height:1.6em;background:var(--bg);border:1px solid var(--rule);margin:.6em 0 .3em;position:relative}
+.win i{position:absolute;inset:0 auto 0 0;background:var(--car)}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+ol.tips{padding-left:1.3em;margin:0;columns:2;column-gap:48px}
+ol.tips li{margin-bottom:.7em;break-inside:avoid;font-size:.95rem}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0}
+dl div{border-top:1px solid var(--rule);padding:.45em 0}
+dt{font:600 .9rem "Source Sans 3",system-ui,sans-serif}
+dd{margin:0;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.diag [data-m],.axis .dot,.prog i{transition:none}.deck{scroll-behavior:auto}}
+@media(max-width:900px){.cap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cap>div:first-child{grid-column:1/-1}.res,.corpus{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}ol.tips{columns:1}}
+@media(max-width:700px){.two,.three,.cover,.reasons,.cap{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:minmax(0,1fr)}.axis{height:7em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);font-weight:600}.stack td:first-child::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="-1" aria-roledescription="slide deck">
+
+<!-- 1 title -->
+<section class="slide" aria-label="Title"><div class="in cover">
+<div>
+<h1>Where a chatbot's knowledge lives</h1>
+<p class="lede">Context packs, RAG and search, from ELIZA to agents: where the Archivists' work fits.</p>
+<p class="note">Dr. Quackbot hackathon · TAWAI working group, Dartmouth Libraries · For the working group only. Use the arrow keys or the buttons below.</p>
+</div>
+<svg viewBox="0 0 600 380" role="img" aria-label="Three places knowledge can live: in the model, in the prompt, or looked up in an index.">
+<defs><pattern id="g0" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="currentColor" stroke-opacity=".2"/></pattern></defs>
+<rect x="10" y="90" width="170" height="180" rx="10" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="28" y="120" width="134" height="120" fill="url(#g0)" stroke="currentColor" stroke-opacity=".4"/>
+<text x="95" y="305" text-anchor="middle" font-weight="600">In the model</text>
+<text x="95" y="326" text-anchor="middle" style="font-size:13px">learned in training</text>
+<rect x="215" y="60" width="170" height="230" fill="var(--bg)" stroke="currentColor"/>
+<path d="M359 60h26v26" fill="none" stroke="currentColor"/>
+<rect x="231" y="96" width="138" height="24" fill="var(--panel)"/><rect x="231" y="128" width="138" height="24" fill="var(--panel)"/>
+<rect x="231" y="160" width="138" height="56" fill="var(--carS)" stroke="var(--car)"/>
+<text x="300" y="193" text-anchor="middle" style="fill:var(--car);font-size:13px" font-weight="600">context packs</text>
+<rect x="231" y="224" width="138" height="24" fill="var(--panel)"/>
+<text x="300" y="325" text-anchor="middle" font-weight="600">In the prompt</text>
+<text x="300" y="346" text-anchor="middle" style="font-size:13px">written in, every turn</text>
+<rect x="420" y="110" width="170" height="140" fill="var(--pruS)" stroke="var(--pru)"/>
+<g stroke="var(--pru)" fill="var(--bg)"><rect x="436" y="126" width="64" height="48"/><rect x="510" y="126" width="64" height="48"/><rect x="436" y="186" width="64" height="48"/><rect x="510" y="186" width="64" height="48"/></g>
+<g fill="var(--pru)"><rect x="458" y="146" width="20" height="5"/><rect x="532" y="146" width="20" height="5"/><rect x="458" y="206" width="20" height="5"/><rect x="532" y="206" width="20" height="5"/></g>
+<text x="505" y="285" text-anchor="middle" font-weight="600">Looked up</text>
+<text x="505" y="306" text-anchor="middle" style="font-size:13px">searched at question time</text>
+</svg>
+</div></section>
+
+<!-- 2 diagram -->
+<section class="slide" aria-label="Three places knowledge can live"><div class="in">
+<div class="fig-n">Fig. 1</div>
+<h2>Every approach is a different route into the same prompt</h2>
+<div class="plate">
+<div class="row" role="group" aria-label="Choose an approach">
+<button data-mode="pre">Training only</button><button data-mode="ft">Fine-tuning</button><button data-mode="pack" aria-pressed="true">Context packs (ours)</button><button data-mode="rag">RAG</button><button data-mode="agent">Agentic search</button>
+</div>
+<div class="diag">
+<svg viewBox="0 0 960 450" role="img" aria-label="A patient's message goes into the prompt, the prompt into the model, and the model writes a reply. Knowledge can come from training, from documents written into the prompt, or from an outside index searched at question time.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--pru)"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--car)"/></marker>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="currentColor" stroke-opacity=".18"/></pattern>
+</defs>
+<g data-m="all"><path d="M30 175h160v86H78l-22 22v-22H30z" fill="var(--panel)" stroke="currentColor"/><text x="42" y="200" font-weight="600">The patient</text><text x="42" y="222" style="font-size:13px">"My arm is hot and</text><text x="42" y="240" style="font-size:13px">swollen where I cut it."</text></g>
+<path data-m="all" d="M192 218H246" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<g data-m="all"><rect x="252" y="112" width="214" height="300" fill="var(--bg)" stroke="currentColor"/><path d="M440 112h26v26" fill="none" stroke="currentColor"/><text x="266" y="140" font-weight="600">The prompt</text><text x="266" y="158" style="font-size:12px" fill-opacity=".7">everything the model reads, each turn</text><rect x="266" y="172" width="186" height="34" fill="var(--panel)"/><text x="276" y="194">Persona</text><rect x="266" y="212" width="186" height="34" fill="var(--panel)"/><text x="276" y="234">Scene</text></g>
+<g data-m="pack"><rect x="266" y="252" width="186" height="46" fill="var(--carS)" stroke="var(--car)"/><text x="276" y="272" style="fill:var(--car)" font-weight="600">Context packs</text><text x="276" y="290" style="font-size:12px;fill:var(--car)">written by people, always in</text></g>
+<g data-m="rag agent"><rect x="266" y="304" width="186" height="46" fill="var(--pruS)" stroke="var(--pru)"/><text x="276" y="324" style="fill:var(--pru)" font-weight="600">Retrieved passages</text><text x="276" y="342" style="font-size:12px;fill:var(--pru)">found by search, this turn only</text></g>
+<g data-m="all"><rect x="266" y="356" width="186" height="42" fill="var(--panel)"/><text x="276" y="382">Conversation so far</text></g>
+<path data-m="all" d="M468 262H560" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<text data-m="all" x="476" y="252" style="font-size:12px">sent whole</text>
+<g data-m="all"><rect x="566" y="168" width="176" height="190" rx="10" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/><rect x="580" y="208" width="148" height="78" fill="url(#grid)" stroke="currentColor" stroke-opacity=".4"/><text x="580" y="196" font-weight="600">The model</text><text x="580" y="306" style="font-size:12px">weights: billions of numbers</text><text x="580" y="322" style="font-size:12px">set during training</text></g>
+<g data-m="ft"><rect x="580" y="208" width="148" height="22" fill="var(--carS)" stroke="var(--car)"/><text x="588" y="224" style="font-size:12px;fill:var(--car)" font-weight="600">adjusted on our notes</text></g>
+<path data-m="all" d="M744 262H800" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<g data-m="all"><rect x="806" y="226" width="134" height="72" fill="var(--bg)" stroke="currentColor"/><text x="818" y="254" font-weight="600">The reply</text><text x="818" y="276" style="font-size:13px">"Inflammation ends</text><text x="818" y="292" style="font-size:13px">in one of five ways…"</text></g>
+<g data-m="all"><rect x="566" y="398" width="176" height="40" fill="var(--panel)" stroke="currentColor" stroke-dasharray="4 3"/><text x="578" y="423" style="font-size:13px">Training text: books, web</text></g>
+<path data-m="all" d="M654 396V362" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+<text data-m="all" x="662" y="384" style="font-size:12px">months earlier</text>
+<g data-m="ft"><rect x="786" y="398" width="154" height="40" fill="var(--carS)" stroke="var(--car)"/><text x="796" y="423" style="font-size:13px;fill:var(--car)">Our transcriptions</text></g>
+<path data-m="ft" d="M786 412C760 400 752 360 744 340" fill="none" stroke="var(--car)" stroke-width="1.5" marker-end="url(#ahc)"/>
+<g data-m="rag agent"><rect x="330" y="14" width="300" height="72" fill="var(--pruS)" stroke="var(--pru)"/><g stroke="var(--pru)" fill="var(--bg)"><rect x="342" y="28" width="38" height="24"/><rect x="386" y="28" width="38" height="24"/><rect x="342" y="56" width="38" height="24"/><rect x="386" y="56" width="38" height="24"/></g><g fill="var(--pru)"><rect x="356" y="38" width="10" height="3"/><rect x="400" y="38" width="10" height="3"/><rect x="356" y="66" width="10" height="3"/><rect x="400" y="66" width="10" height="3"/></g><text x="436" y="44" style="fill:var(--pru)" font-weight="600">Searchable index</text><text x="436" y="64" style="font-size:12px;fill:var(--pru)">all passages, cut into chunks</text><text x="436" y="79" style="font-size:12px;fill:var(--pru)">(keyword or vector database)</text></g>
+<path data-m="rag" d="M110 172C110 90 220 50 326 50" fill="none" stroke="var(--pru)" stroke-width="1.5" marker-end="url(#ahp)"/>
+<text data-m="rag" x="92" y="100" style="font-size:12px;fill:var(--pru)">1 search with the</text>
+<text data-m="rag" x="92" y="115" style="font-size:12px;fill:var(--pru)">patient's words</text>
+<path data-m="rag agent" d="M500 88C520 200 500 300 456 326" fill="none" stroke="var(--pru)" stroke-width="1.5" marker-end="url(#ahp)"/>
+<text data-m="rag agent" x="514" y="150" style="font-size:12px;fill:var(--pru)">2 paste top matches</text>
+<path data-m="agent" d="M700 166C700 110 680 60 634 52" fill="none" stroke="var(--pru)" stroke-width="1.5" marker-end="url(#ahp)"/>
+<text data-m="agent" x="706" y="110" style="font-size:12px;fill:var(--pru)">1 model decides what</text>
+<text data-m="agent" x="706" y="125" style="font-size:12px;fill:var(--pru)">to search for, and may repeat</text>
+</svg>
+</div>
+<div class="cap" id="cap" aria-live="polite"></div>
+</div>
+</div></section>
+
+<!-- 3 timeline -->
+<section class="slide" aria-label="History"><div class="in">
+<div class="fig-n">Fig. 2</div>
+<h2>Sixty years of history, most of it in the last ten</h2>
+<div class="axis" id="axis"><div class="recent" style="left:calc((2016 - 1960) / 67 * 100%)"><b>since 2016</b></div></div>
+<div class="ticks" id="ticks"></div>
+<div class="row eras" id="eras" role="group" aria-label="Choose an era"></div>
+<div class="ev" id="ev" aria-live="polite"></div>
+<p class="note">Each dot is one development, placed at its year. Dates are when an approach became widely known; most had research precursors.</p>
+</div></section>
+
+<!-- 4 search explained -->
+<section class="slide" aria-label="Ways to search"><div class="in">
+<h2>Keyword search matches words; semantic search matches meaning</h2>
+<div class="three">
+<div class="card"><h3>Keyword</h3><p>Finds passages that share words with the question, using an <i>inverted index</i>: the back-of-the-book index, built by computer. Scored by how rare the shared words are (TF-IDF, BM25).</p><p class="note">Exact, fast, explainable. Blind to synonyms and spelling: "dyspepsia" misses the notebook's "Dispepsia".</p></div>
+<div class="card"><h3>Semantic</h3><p>Turns the question and every passage into <i>embeddings</i>, lists of a few hundred numbers placed so that similar meanings sit close together, and returns the nearest.</p><p class="note">Finds "a cold fit every other afternoon" under intermittent fever. Vaguer about exact names and rare terms.</p></div>
+<div class="card"><h3>Hybrid</h3><p>Runs both and merges the two ranked lists, often by <i>reciprocal rank fusion</i>, which rewards a passage that ranks well in either. A <i>reranker</i> may then re-score the top few.</p><p class="note">What most serious retrieval systems use today.</p></div>
+</div>
+</div></section>
+
+<!-- 5 search demo -->
+<section class="slide" aria-label="Search demo"><div class="in">
+<div class="fig-n">Fig. 3</div>
+<h2>Try it: one question, three searches, six notebook passages</h2>
+<div class="row" id="chips" role="group" aria-label="Choose a question"></div>
+<div class="res" id="res"></div>
+<div class="corpus" id="corpus"></div>
+<p class="note" style="margin-top:10px">Keyword scores are computed live. Semantic scores are set by hand to show typical behaviour; a real system computes them with an embedding model. Passages are short, lightly condensed excerpts from the AI transcriptions, not yet checked against the page images.</p>
+</div></section>
+
+<!-- 6 chunk label index -->
+<section class="slide" aria-label="Preparing a collection"><div class="in">
+<h2>Before anyone searches: chunk, label, index</h2>
+<div class="three">
+<div class="step card">
+<svg viewBox="0 0 240 130" aria-hidden="true"><rect x="20" y="10" width="80" height="110" fill="var(--bg)" stroke="currentColor"/><g fill="currentColor" fill-opacity=".25"><rect x="30" y="22" width="60" height="4"/><rect x="30" y="32" width="54" height="4"/><rect x="30" y="52" width="60" height="4"/><rect x="30" y="62" width="48" height="4"/><rect x="30" y="82" width="60" height="4"/><rect x="30" y="92" width="56" height="4"/></g><path d="M14 44H106M14 74H106" stroke="var(--car)" stroke-dasharray="5 3"/><g fill="var(--bg)" stroke="currentColor"><rect x="140" y="14" width="80" height="28"/><rect x="140" y="51" width="80" height="28"/><rect x="140" y="88" width="80" height="28"/></g><path d="M110 65H132" stroke="currentColor"/></svg>
+<h3>Chunk</h3><p>Cut documents into pieces of a few hundred words. Too small and a remedy loses its disease; too large and the useful sentence is diluted. One notebook page or one passage file is a natural chunk.</p></div>
+<div class="step card">
+<svg viewBox="0 0 240 130" aria-hidden="true"><rect x="20" y="30" width="110" height="70" fill="var(--bg)" stroke="currentColor"/><g fill="currentColor" fill-opacity=".25"><rect x="30" y="44" width="90" height="4"/><rect x="30" y="54" width="80" height="4"/><rect x="30" y="64" width="86" height="4"/></g><path d="M130 50h30l10 15-10 15h-30z" fill="var(--carS)" stroke="var(--car)"/><text x="150" y="27" style="fill:var(--car)">MS 1259, f. 7r</text><text x="150" y="118" style="fill:var(--car)">lecturer, date</text></svg>
+<h3>Label</h3><p>Keep manuscript, folio, lecturer and date with every chunk as <i>metadata</i>. The answer can then cite its page, and searches can be filtered, for example to lectures before 1823.</p></div>
+<div class="step card">
+<svg viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="20" width="220" height="96" fill="var(--pruS)" stroke="var(--pru)"/><g fill="var(--pru)"><circle cx="50" cy="50" r="4"/><circle cx="62" cy="58" r="4"/><circle cx="56" cy="70" r="4"/><circle cx="150" cy="44" r="4"/><circle cx="162" cy="52" r="4"/><circle cx="120" cy="90" r="4"/><circle cx="190" cy="92" r="4"/><circle cx="180" cy="80" r="4"/></g><circle cx="58" cy="62" r="22" fill="none" stroke="var(--car)" stroke-dasharray="4 3"/><text x="90" y="40" style="fill:var(--pru)">nearby = similar</text></svg>
+<h3>Index</h3><p>For keyword search, build an inverted index. For semantic search, embed every chunk and store the number-lists in a <i>vector database</i>, built to find the nearest ones quickly.</p></div>
+</div>
+</div></section>
+
+<!-- 7 storage -->
+<section class="slide" aria-label="Where data can sit"><div class="in">
+<h2>Where the knowledge can be stored</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Store</th><th>What it is</th><th>Examples</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>Plain files</td><td>Markdown or YAML in a folder</td><td>Our repository</td><td>Small collections loaded whole, or searched by an agent</td></tr>
+<tr><td>Search index</td><td>Inverted index: each word and the documents it appears in</td><td>Elasticsearch, SQLite full-text</td><td>Keyword and BM25 search</td></tr>
+<tr><td>Vector database</td><td>Embeddings plus metadata</td><td>FAISS, Chroma, pgvector, Pinecone</td><td>Semantic and hybrid search</td></tr>
+<tr><td>Knowledge graph</td><td>Things and relations: disease, remedy, lecturer; "treats", "disputes"</td><td>Neo4j, GraphRAG</td><td>Questions that connect facts across documents</td></tr>
+<tr><td>Model weights</td><td>What the model absorbed in training or fine-tuning</td><td>Any language model</td><td>General knowledge and style; can't cite a source</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<!-- 8 compare -->
+<section class="slide" aria-label="Approaches compared"><div class="in">
+<h2>Six approaches side by side</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Approach</th><th>Where knowledge lives</th><th>Updating it</th><th>Cites the folio?</th><th>Typical failure</th><th>Good fit when</th></tr></thead>
+<tbody>
+<tr><td>Training only</td><td>Model weights</td><td>Wait for a new model</td><td>No</td><td>Confident invention; modern medicine leaks in</td><td>General knowledge is enough</td></tr>
+<tr><td>Fine-tuning</td><td>Adjusted weights</td><td>Retrain, hours to days</td><td>No</td><td>Learns the voice, garbles the facts</td><td>You want a consistent style</td></tr>
+<tr class="ours"><td>Context packs</td><td>Curated text, always in the prompt</td><td>Edit a file</td><td>Yes, if the pack does</td><td>Outgrows the prompt; cost per turn</td><td>Small, carefully checked knowledge</td></tr>
+<tr><td>Long-context stuffing</td><td>Raw documents in the prompt</td><td>Swap the files</td><td>Sometimes</td><td>Lost in the middle; errors come along</td><td>A few hundred pages, no time to curate</td></tr>
+<tr><td>RAG</td><td>Index outside the model</td><td>Re-index changed files</td><td>Yes, with metadata</td><td>Search misses; the answer fails quietly</td><td>Large collections that change</td></tr>
+<tr><td>Agentic search</td><td>Files or index, explored by the model</td><td>Edit the files</td><td>Yes</td><td>Slower, costlier; may stop too soon</td><td>Questions needing several lookups</td></tr>
+</tbody></table>
+</div>
+<p style="margin-top:.8em">These combine. Dr. Quackbot already uses three: training gives him English, the persona his manner, the packs his lecturers' teaching.</p>
+</div></section>
+
+<!-- 9 why packs -->
+<section class="slide" aria-label="Why packs"><div class="in">
+<h2>For Dr. Quackbot, packs are the right first step</h2>
+<p>Our program puts persona, scene, every pack (labelled with its file name) and the patient into the prompt, and sends it all on every turn. Nothing is searched.</p>
+<div class="reasons">
+<div class="card"><h3>The collection is small</h3><p>A few dozen diseases fit comfortably in a modern model's prompt. There is nothing to search.</p></div>
+<div class="card"><h3>The sources are hard to search</h3><p>Transcriptions carry period spelling ("inflamation", "Hooping Cough") and misreadings. A pack is checked against the page images first.</p></div>
+<div class="card"><h3>Judgment is the point</h3><p>What the lecturers agreed on, where they differed, which notebook is later: historians' work that no search step does.</p></div>
+<div class="card"><h3>It is testable</h3><p><code>--no-knowledge</code> shows the doctor with and without the packs; held-out passages test whether he uses them.</p></div>
+</div>
+</div></section>
+
+<!-- 10 calculator -->
+<section class="slide" aria-label="Prompt size"><div class="in two">
+<div>
+<div class="fig-n">Fig. 4</div>
+<h2>When would the packs outgrow the prompt?</h2>
+<p>Well before the prompt is full, cost and attention become the limits: every pack is re-sent with every patient message, and models attend less to material buried in the middle of a long prompt.</p>
+<p>Next steps, when needed: load only the packs that match the complaint, then search the passage files themselves, using their folio labels as metadata.</p>
+</div>
+<div class="calc">
+<label for="np">Context packs loaded: <span id="npv">20</span></label>
+<input type="range" id="np" min="1" max="120" value="20">
+<div class="big" id="tok">30,000 tokens</div>
+<div class="win" aria-hidden="true"><i id="winbar"></i></div>
+<div class="note" id="winnote"></div>
+<p class="note" style="margin-top:.8em">Assumes about 1,500 tokens per pack (the template's 800–1,100 words; period spelling adds tokens) and a 200,000-token prompt. Persona and scene left out. The program prints the real count.</p>
+</div>
+</div></section>
+
+<!-- 11 tips -->
+<section class="slide" aria-label="Writing a pack"><div class="in">
+<h2>Write packs that work now, and under search later</h2>
+<ol class="tips">
+<li><b>Name the disease every way it was named:</b> ague, intermittent fever, fever and ague. Patients, the model and search all use different words.</li>
+<li><b>Make each section stand on its own.</b> "Treatments for dyspepsia" survives being cut into chunks; "Treatments" doesn't.</li>
+<li><b>Cite manuscript and folio beside each claim,</b> not only at the top.</li>
+<li><b>Copy doses and remedies exactly.</b> Models smooth and modernize; the pack keeps the period wording.</li>
+<li><b>Keep to the template's length.</b> Every word is read on every turn.</li>
+<li><b>Say where the sources disagree, with dates.</b> A search returns the top match; only a pack can say Smith and Oliver differ.</li>
+<li><b>Flag what you couldn't read.</b> "[illegible]" beats a guess the doctor will repeat with confidence.</li>
+</ol>
+</div></section>
+
+<!-- 12 terms -->
+<section class="slide" aria-label="Terms and reading"><div class="in">
+<h2>Terms</h2>
+<dl>
+<div><dt>Token</dt><dd>The unit a model reads: a word or part of one, about 4 characters.</dd></div>
+<div><dt>Context window</dt><dd>The most text a model can read at once.</dd></div>
+<div><dt>System prompt</dt><dd>Instructions before the conversation. Persona, scene and packs go here.</dd></div>
+<div><dt>Context pack</dt><dd>A curated, cited summary of one topic, written for the prompt.</dd></div>
+<div><dt>Weights</dt><dd>The numbers inside a model that hold what it learned.</dd></div>
+<div><dt>Fine-tuning</dt><dd>Further training of a model on your own examples.</dd></div>
+<div><dt>Embedding</dt><dd>Numbers representing a text's meaning; similar meanings sit close.</dd></div>
+<div><dt>Vector database</dt><dd>A store built to find the embeddings nearest a query.</dd></div>
+<div><dt>RAG</dt><dd>Retrieval-augmented generation: search, then answer from what was found.</dd></div>
+<div><dt>Chunk</dt><dd>One searchable piece of a document.</dd></div>
+<div><dt>Reranking</dt><dd>A second, more careful scoring of the top results.</dd></div>
+<div><dt>Hallucination</dt><dd>Fluent, confident output no source supports.</dd></div>
+</dl>
+<p class="sans" style="font-size:.8rem;max-width:none;margin-top:1.2em"><b>Further reading:</b>
+<a href="https://arxiv.org/abs/2005.11401">Lewis et al., RAG (2020)</a> ·
+<a href="https://arxiv.org/abs/2004.04906">Karpukhin et al., Dense Passage Retrieval (2020)</a> ·
+<a href="https://arxiv.org/abs/2307.03172">Liu et al., Lost in the Middle (2023)</a> ·
+<a href="https://arxiv.org/abs/2404.16130">Edge et al., GraphRAG (2024)</a> ·
+<a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, Contextual Retrieval (2024)</a></p>
+</div></section>
+
+</main>
+<nav class="bar" aria-label="Slide controls">
+<button id="prev" aria-label="Previous slide">← Prev</button>
+<div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+<span class="count" id="count" aria-live="polite">1 / 12</span>
+<button id="next" aria-label="Next slide">Next →</button>
+</nav>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* deck navigation */
+const deck=document.getElementById('deck'),slides=[...deck.children],N=slides.length;
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(N-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const sync=()=>{const i=cur();document.getElementById('count').textContent=`${i+1} / ${N}`;document.getElementById('progbar').style.width=`${100*(i+1)/N}%`;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1};
+document.getElementById('prev').addEventListener('click',()=>go(cur()-1));
+document.getElementById('next').addEventListener('click',()=>go(cur()+1));
+document.addEventListener('keydown',e=>{
+if(e.target.matches('input,textarea'))return;
+if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!e.target.matches('button'))){e.preventDefault();go(cur()+1)}
+else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}
+else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(N-1)}
+});
+let st;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sync,60)});
+const ro=new ResizeObserver(()=>{const i=Math.round(deck.scrollLeft/(deck.clientWidth||1));deck.scrollLeft=i*deck.clientWidth});ro.observe(deck);
+sync();
+
+/* fig 1: approaches */
+const MODES={
+pre:{t:"Training only",how:"The model answers from what it absorbed in training: books and web text, gathered months before.",good:"Fluent period-sounding English and general knowledge, at no extra effort.",weak:"Can't cite a folio, blends 1820 with later medicine, invents what it doesn't know."},
+ft:{t:"Fine-tuning",how:"Train the model further on our transcriptions so the knowledge sits in its weights.",good:"A consistent voice and format without long instructions.",weak:"Needs far more text than we have, can't cite, and must be redone when a passage is corrected."},
+pack:{t:"Context packs (ours)",how:"People write a short, checked summary per disease. Every pack goes into the prompt on every turn.",good:"Small collections, careful sources, citations, judgment about disagreement. Edit a file and it's live.",weak:"Every pack is re-read each turn, so cost grows with the collection; eventually it won't fit."},
+rag:{t:"RAG",how:"Before answering, search an index with the patient's words and paste the best few passages into the prompt.",good:"Large or changing collections. Only what's relevant is sent, with its folio.",weak:"If the search misses (spelling, synonyms), the doctor never sees the passage and doesn't know it."},
+agent:{t:"Agentic search",how:"The model gets a search tool, decides what to look up, reads the results, and searches again if needed.",good:"Questions that need several lookups or a rephrased search.",weak:"Slower and costlier per answer, and harder to predict."}
+};
+const cap=document.getElementById('cap'),els=[...document.querySelectorAll('.diag [data-m]')];
+const setMode=m=>{
+for(const e of els){const on=e.dataset.m==='all'||e.dataset.m.split(' ').includes(m);e.classList.toggle('dim',!on)}
+for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===m);
+const d=MODES[m];
+cap.innerHTML=`<div><h3>${d.t}</h3><p>${d.how}</p></div><div><b>Good for</b><p>${d.good}</p></div><div><b>Weak at</b><p>${d.weak}</p></div>`;
+};
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>setMode(b.dataset.mode));
+setMode('pack');
+
+/* fig 2: timeline */
+const Y0=1960,Y1=2027,pos=y=>100*(y-Y0)/(Y1-Y0);
+const ERAS=[
+{n:'Rules by hand',ev:[
+[1966,'1966','<b>ELIZA.</b> Weizenbaum\'s chatbot at MIT. Its famous DOCTOR script played a psychotherapist by matching keywords and turning the patient\'s words back as questions. It knew nothing. <span class="tag tc">rules</span>'],
+[1975,'1970s','<b>Expert systems.</b> Stanford\'s MYCIN recommended treatment for blood infections from several hundred if-then rules written with physicians. Traceable, but every rule written by hand.']]},
+{n:'Searching by words',ev:[
+[1972,'1972','<b>TF-IDF.</b> Karen Spärck Jones shows that rare shared words matter most: the basis of ranked keyword search. <span class="tag tr">search</span>'],
+[1994,'1990s','<b>BM25 and web search.</b> Refined keyword scoring and the inverted index behind search engines. Still the backbone of most search today.'],
+[2011,'2011','<b>IBM Watson wins <i>Jeopardy!</i></b> by searching a store of text and ranking candidate answers: an early, costly "retrieve, then answer".']]},
+{n:'Meaning as numbers',ev:[
+[2013,'2013','<b>Word embeddings</b> (word2vec). Words become lists of numbers; <i>ague</i> lands near <i>fever</i> without anyone writing that rule.'],
+[2017,'2017','<b>Transformers and FAISS.</b> The model design behind today\'s chatbots, and Meta\'s library for searching millions of embeddings fast.'],
+[2018,'2018','<b>BERT</b> embeds whole sentences and passages, not just words.'],
+[2020,'2020','<b>Dense passage retrieval</b> finds answers by meaning rather than shared words. <span class="tag tr">semantic search</span>']]},
+{n:'Knowledge in the model',ev:[
+[2019,'2019–20','<b>Large pretrained models</b> (GPT-2, GPT-3) absorb facts from training text, but frozen at a cutoff, untraceable, and prone to invention. <span class="tag tw">weights</span>'],
+[2020.4,'2020','<b>RAG is named</b> by Lewis and colleagues: search first, then hand the model what was found, so facts stay outside the model where they can be updated and cited. <span class="tag tr">RAG</span>'],
+[2022,'2022','<b>ChatGPT</b>, built by fine-tuning on conversations and human ratings. Fine-tuning changes manner reliably, facts much less so. <span class="tag tw">fine-tuning</span>']]},
+{n:'Retrieval boom, long context',ev:[
+[2023,'2023','<b>"Chat with your documents."</b> LangChain, LlamaIndex and vector databases (Pinecone, Chroma, pgvector) become standard parts.'],
+[2023.3,'2023','<b>Custom assistants with uploaded files</b> (OpenAI\'s GPTs, later Claude Projects): retrieval or prompt-stuffing behind the scenes. <span class="tag tc">instructions</span> <span class="tag tr">retrieval</span>'],
+[2023.5,'2023–24','<b>Prompts grow to hundreds of thousands of tokens</b> (100,000 from Anthropic in 2023, a million from Google in 2024). For small collections, putting everything in often works best. <span class="tag tc">long context</span>'],
+[2023.6,'2023','<b>"Lost in the middle."</b> Models use the start and end of a long prompt better than the middle.'],
+[2024,'2024','<b>Better retrieval, cheaper stuffing:</b> hybrid search, reranking, contextual retrieval, GraphRAG; and prompt caching makes re-sending long instructions cheap.']]},
+{n:'Agents, context engineering',ev:[
+[2024.9,'2024','<b>Model Context Protocol</b> standardises how tools plug into models.'],
+[2025,'2025','<b>Agentic search.</b> The model runs its own searches, reads, and searches again. For code, searching files directly often beats a vector index. <span class="tag tr">agentic search</span>'],
+[2025.5,'2025','<b>"Context engineering"</b> names the whole craft. Instructions that load only when relevant (Agent Skills) are curated context with a lookup in front: close cousins of our packs. <span class="tag tc">curated</span> <span class="tag tr">on demand</span>']]}
+];
+const axis=document.getElementById('axis'),seen={};
+ERAS.forEach((e,k)=>e.ev.forEach(([y])=>{const b=Math.round(y);seen[b]=(seen[b]||0)+1;const d=document.createElement('span');d.className='dot';d.dataset.era=k;d.style.left=pos(y)+'%';d.style.bottom=`calc(${(seen[b]-1)*1.05}em + .4em)`;axis.appendChild(d)}));
+document.getElementById('ticks').innerHTML=[1960,1970,1980,1990,2000,2010,2020].map(y=>`<span style="left:${pos(y)}%">${y}</span>`).join('');
+const erasEl=document.getElementById('eras'),evEl=document.getElementById('ev');
+erasEl.innerHTML=ERAS.map((e,k)=>`<button data-era="${k}">${esc(e.n)}</button>`).join('');
+const setEra=k=>{
+for(const b of erasEl.children)b.setAttribute('aria-pressed',b.dataset.era==k);
+for(const d of axis.querySelectorAll('.dot'))d.classList.toggle('on',d.dataset.era==k);
+evEl.innerHTML=ERAS[k].ev.map(([,l,t])=>`<div class="yr">${l}</div><p>${t}</p>`).join('');
+};
+erasEl.addEventListener('click',e=>{const b=e.target.closest('[data-era]');if(b)setEra(+b.dataset.era)});
+setEra(4);
+
+/* fig 3: search demo */
+const P=[
+{id:'fev',name:'Fever',cite:'Smith, 1812–13, notes by Goodwin, f. 9r, condensed',text:'Fever appears to be a disease originating in the Vascular System; the extremeties of the Arteries & Veins are the parts first affected. Intermittent fever from Marsh Miasmata.'},
+{id:'dys',name:'Indigestion',cite:'MS 1444-01-02, f. 2r',text:'Indigestion. Dispepsia. Symptoms. Appetite variable; flatulency; distention; acid eructations; colic pains; mind depressed; headach.'},
+{id:'cho',name:'Cholera',cite:'MS 1444-01-02, f. 5r',text:'Cholera. Pain and severe tension in the region of the epigastrium, followed by violent colic pains about the umbilicus; violent vomiting and purging, with severe tormina and cramps.'},
+{id:'hoo',name:'Hooping cough',cite:'MS 1444-01-02, f. 6r',text:'Hooping Cough. Seems to be both imflamatory and spasmodic. Bleeding and emetics. Cathartics. Blisters. Prussic acid 1 drop. Assafoctida; oil of amber.'},
+{id:'jau',name:'Jaundice',cite:'MS 1444-01-02, f. 6r',text:'Jaundice. From Biliary concretions. Opium to ease pain. Bleeding, warm bath. In obstinate cases mercury.'},
+{id:'inf',name:'Inflammation',cite:'MS 1259, f. 7r',text:'Inflamation terminates in one of the following ways, viz. resolution, adhesion, effusion, suppuration, or gangrene.'}
+];
+const Q=[
+{q:'I shake with a cold fit every other afternoon',sem:{fev:.81,cho:.34,inf:.29,hoo:.22,dys:.2,jau:.18},n:'No shared words, so keyword search finds nothing. Meaning-based search connects a cold fit to intermittent fever.'},
+{q:'Dyspepsia',sem:{dys:.77,cho:.41,jau:.3,fev:.18,inf:.16,hoo:.12},n:'The notebook spells it "Dispepsia", so keyword search misses. Embedding models usually tolerate spelling variants, though not always old ones.'},
+{q:'violent vomiting and purging',sem:{cho:.83,dys:.47,jau:.31,fev:.26,hoo:.2,inf:.15},n:'Both methods agree when the patient uses the notebook\'s own words.'},
+{q:'Will my swollen arm turn to gangrene?',sem:{inf:.72,fev:.33,cho:.21,jau:.17,hoo:.15,dys:.12},n:'One rare shared word, gangrene, is enough for keyword search; semantic search agrees.'},
+{q:'How much prussic acid to give?',sem:{cho:.46,hoo:.44,jau:.4,dys:.25,inf:.2,fev:.18},n:'Keyword search wins: the exact remedy name points to hooping cough, while meaning-based scores are close together. Hybrid keeps the right answer on top.'}
+];
+const STOP=new Set('i a an the with and to my will of in for how much give is it at on every other'.split(' '));
+const words=s=>s.toLowerCase().replace(/[^a-z\s]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>w.replace(/s$/,''));
+const pw=Object.fromEntries(P.map(p=>[p.id,new Set(words(p.text))]));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const chips=document.getElementById('chips'),res=document.getElementById('res'),corpus=document.getElementById('corpus');
+chips.innerHTML=Q.map((x,i)=>`<button data-q="${i}">${esc(x.q)}</button>`).join('');
+const list=(rows,fmt)=>rows.length?rows.map(fmt).join(''):'<div class="miss">No passage found</div>';
+const run=i=>{
+const x=Q[i],qw=words(x.q);
+for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.q==i);
+const kw=P.map(p=>({id:p.id,hits:qw.filter(w=>pw[p.id].has(w))})).filter(r=>r.hits.length).sort((a,b)=>b.hits.length-a.hits.length);
+const sem=Object.entries(x.sem).map(([id,s])=>({id,s})).sort((a,b)=>b.s-a.s);
+const rrf={};kw.forEach((r,k)=>rrf[r.id]=(rrf[r.id]||0)+1/(61+k));sem.forEach((r,k)=>rrf[r.id]=(rrf[r.id]||0)+1/(61+k));
+const hy=Object.entries(rrf).map(([id,s])=>({id,s})).sort((a,b)=>b.s-a.s);
+const hmax=hy[0].s,kmax=qw.length||1;
+const hit=(id,pct,extra)=>`<div class="hit">${esc(byId[id].name)} <small>${esc(byId[id].cite)}</small><div class="b"><i style="width:${Math.round(pct)}%"></i></div><small>${extra}</small></div>`;
+res.innerHTML=
+`<div class="col"><h3>Keyword</h3><div class="how">Shared words, after dropping common ones</div>${list(kw.slice(0,3),r=>hit(r.id,100*r.hits.length/kmax,'matched: '+esc(r.hits.join(', '))))}</div>`+
+`<div class="col"><h3>Semantic</h3><div class="how">Closeness of meaning (illustrative)</div>${list(sem.slice(0,3),r=>hit(r.id,100*r.s,'similarity '+r.s.toFixed(2)))}</div>`+
+`<div class="col"><h3>Hybrid</h3><div class="how">Both lists merged by rank</div>${list(hy.slice(0,3),r=>hit(r.id,100*r.s/hmax,kw.some(k=>k.id===r.id)?'found by both':'found by meaning only'))}<p class="note" style="margin:8px 0 0">${esc(x.n)}</p></div>`;
+corpus.innerHTML=P.map(p=>{
+const t=esc(p.text).replace(/[A-Za-z]+/g,w=>qw.includes(w.toLowerCase().replace(/s$/,''))?`<mark>${w}</mark>`:w);
+return `<div class="psg"><b>${esc(p.name)} · ${esc(p.cite)}</b>${t}</div>`}).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)run(+b.dataset.q)});
+run(0);
+
+/* fig 4: prompt size */
+const np=document.getElementById('np'),PER=1500,WIN=200000;
+const calc=()=>{
+const n=+np.value,t=n*PER,pct=Math.min(100,100*t/WIN);
+document.getElementById('npv').textContent=n;
+document.getElementById('tok').textContent=t.toLocaleString('en-US')+' tokens';
+document.getElementById('winbar').style.width=pct+'%';
+document.getElementById('winnote').textContent=t>WIN?`Over a 200,000-token prompt by ${(t-WIN).toLocaleString('en-US')} tokens: time to search instead.`:`${pct.toFixed(0)}% of a 200,000-token prompt, sent with every patient message.`;
+};
+np.addEventListener('input',calc);calc();
+}
+</script>
+</body>
+</html>
